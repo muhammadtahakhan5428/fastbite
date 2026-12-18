@@ -70,10 +70,16 @@
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right edge cases.
+
+  Constitution Principle IV requires every user-facing flow to define behavior for
+  empty state, invalid input, and failure (network/API/storage/permission). Cover each.
 -->
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- What is shown when there is no data yet (empty state)?
+- What is shown while data is loading?
+- What happens when the request fails or returns malformed data?
 
 ## Requirements *(mandatory)*
 
@@ -113,3 +119,24 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+
+## Verification Plan *(mandatory)*
+
+<!--
+  ACTION REQUIRED: Define how this feature will be proven working (Constitution Principle VII).
+  Keep checks technology-agnostic here; exact commands and URLs belong in plan.md and tasks.md.
+  A feature with no verification plan is not ready for planning.
+-->
+
+### Manual Checks
+
+- **VC-001**: [Action a person takes, e.g., "Open the empty dashboard with no records"] →
+  [Expected observable result, e.g., "Empty-state message with a create action is shown"]
+- **VC-002**: [Invalid or failure scenario, e.g., "Submit the form with an invalid email"] →
+  [Expected result, e.g., "Inline error shown, entered values preserved"]
+- **VC-003**: [Responsive/accessibility check if UI, e.g., "Resize to 320px and tab through
+  the form"] → [Expected result, e.g., "No horizontal scroll, visible focus on every control"]
+
+### Automated Checks *(include if the project has a test harness or tests are requested)*
+
+- **VC-004**: [Test or command to run] → [Expected pass condition]

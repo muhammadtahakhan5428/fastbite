@@ -1,0 +1,26 @@
+[
+  {
+    "id": "area-gulberg",
+    "areaName": "Gulberg III",
+    "deliveryFee": 120,
+    "isActive": true
+  },
+  {
+    "id": "area-dha",
+    "areaName": "DHA Lahore",
+    "deliveryFee": 180,
+    "isActive": true
+  },
+  {
+    "id": "area-johar",
+    "areaName": "Johar Town",
+    "deliveryFee": 150,
+    "isActive": true
+  },
+  {
+    "id": "area-cantt",
+    "areaName": "Lahore Cantt",
+    "deliveryFee": 250,
+    "isActive": false
+  }
+]

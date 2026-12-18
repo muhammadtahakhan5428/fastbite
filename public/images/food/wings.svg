@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Chicken wings illustration</title>
+  <desc id="desc">Glazed chicken wings on a plate with a dipping sauce.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffedd5"/>
+      <stop offset="1" stop-color="#fdba74"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="374" rx="254" ry="150" fill="#ffffff"/>
+  <ellipse cx="400" cy="374" rx="224" ry="124" fill="none" stroke="#e7d9d0" stroke-width="10"/>
+  <g fill="#b45309">
+    <path d="M270 312c22-58 102-58 126-6 12 28-4 72-42 92-44 24-104 6-114-34-8-34 12-38 30-52Z"/>
+    <path d="M458 278c34-38 104-16 114 30 8 40-30 78-80 80-48 2-80-30-74-66 4-26 18-22 40-44Z"/>
+    <path d="M346 396c26-34 88-28 114 6 22 30 8 68-32 78-44 12-92-8-98-42-4-24 0-26 16-42Z"/>
+  </g>
+  <g fill="none" stroke="#92400e" stroke-width="8" stroke-linecap="round">
+    <path d="M306 320c28-20 66-16 82 8"/>
+    <path d="M492 292c26-6 56 10 62 34"/>
+    <path d="M370 418c22-14 54-10 74 8"/>
+  </g>
+  <circle cx="584" cy="424" r="44" fill="#fef3c7"/>
+  <circle cx="584" cy="424" r="30" fill="#dc2626"/>
+  <path d="M566 424c8-12 28-12 36 0-8 12-28 12-36 0Z" fill="#fde68a"/>
+</svg>

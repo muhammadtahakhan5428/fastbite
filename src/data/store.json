@@ -1,0 +1,19 @@
+{
+  "isOpen": true,
+  "currency": {
+    "code": "PKR",
+    "locale": "en-PK",
+    "symbol": "Rs",
+    "fractionDigits": 0
+  },
+  "estimatedTimeMin": 30,
+  "estimatedTimeMax": 45,
+  "branch": {
+    "name": "FastBite Gulberg",
+    "address": "12-C Main Boulevard, Gulberg III, Lahore, Pakistan",
+    "phone": "+92 42 3577 8899",
+    "whatsapp": "923001234567",
+    "hours": "11:00 AM - 2:00 AM daily",
+    "mapEmbedUrl": "https://www.google.com/maps?q=12-C+Main+Boulevard,+Gulberg+III,+Lahore,+Pakistan&output=embed"
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Classic burger illustration</title>
+  <desc id="desc">A stylized burger with a sesame bun, cheese, lettuce, and patty.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffedd5"/>
+      <stop offset="1" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="486" rx="232" ry="30" fill="#c2410c" opacity="0.18"/>
+  <path d="M246 300c0-92 70-158 154-158s154 66 154 158H246Z" fill="#d97706"/>
+  <path d="M280 268c24-68 68-102 120-102s96 34 120 102" fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+  <g fill="#fffbeb">
+    <ellipse cx="334" cy="226" rx="13" ry="8" transform="rotate(-24 334 226)"/>
+    <ellipse cx="386" cy="196" rx="13" ry="8" transform="rotate(-8 386 196)"/>
+    <ellipse cx="440" cy="212" rx="13" ry="8" transform="rotate(14 440 212)"/>
+    <ellipse cx="476" cy="244" rx="13" ry="8" transform="rotate(28 476 244)"/>
+    <ellipse cx="366" cy="250" rx="13" ry="8" transform="rotate(-2 366 250)"/>
+  </g>
+  <path d="M226 326c38-22 74 18 116-2s76-26 112-4 82 22 120 4v46H226v-44Z" fill="#65a30d"/>
+  <rect x="218" y="350" width="364" height="50" rx="24" fill="#7c2d12"/>
+  <path d="M270 370c42 18 82-14 126 0s88 14 134-2" fill="none" stroke="#92400e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M230 394h166l-28 38H258l-28-38Z" fill="#facc15"/>
+  <path d="M410 394h164l-28 38H438l-28-38Z" fill="#fde047"/>
+  <path d="M242 430h332c0 30-26 48-58 48H300c-32 0-58-18-58-48Z" fill="#d97706"/>
+  <path d="M286 452h244" stroke="#b45309" stroke-width="10" stroke-linecap="round"/>
+</svg>

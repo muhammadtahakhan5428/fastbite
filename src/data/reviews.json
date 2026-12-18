@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rev-1",
+    "author": "Ayesha K.",
+    "rating": 5,
+    "text": "The smash burger arrived hot and the fries were still crispy. Fast delivery too!",
+    "date": "2026-11-08T12:00:00.000Z"
+  },
+  {
+    "id": "rev-2",
+    "author": "Hamza R.",
+    "rating": 4,
+    "text": "Great family feast for movie night. Plenty of food for four and the pizzas were loaded with cheese.",
+    "date": "2026-11-19T18:30:00.000Z"
+  },
+  {
+    "id": "rev-3",
+    "author": "Sana M.",
+    "rating": 5,
+    "text": "Loved the customization options and the easy order tracking. Pickup was ready in under 20 minutes.",
+    "date": "2026-12-02T13:15:00.000Z"
+  },
+  {
+    "id": "rev-4",
+    "author": "Bilal A.",
+    "rating": 5,
+    "text": "Buffalo wings had the right kick and the garlic dip is a must. FastBite is our go-to now.",
+    "date": "2026-12-10T20:05:00.000Z"
+  }
+]

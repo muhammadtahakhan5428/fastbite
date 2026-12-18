@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Wrap illustration</title>
+  <desc id="desc">A toasted wrap with fresh vegetables cut in half.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcfce7"/>
+      <stop offset="1" stop-color="#bbf7d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="506" rx="220" ry="28" fill="#166534" opacity="0.14"/>
+  <g transform="rotate(-18 400 320)">
+    <rect x="206" y="250" width="388" height="150" rx="75" fill="#fde68a"/>
+    <path d="M262 266c46-20 96-20 142 0s96 20 142 0" fill="none" stroke="#d97706" stroke-width="12" stroke-linecap="round"/>
+    <path d="M276 300h260" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 20"/>
+    <ellipse cx="298" cy="330" rx="24" ry="20" fill="#ffffff"/>
+    <path d="M400 352c42-44 74-44 112 0-38 34-76 34-112 0Z" fill="#65a30d"/>
+    <circle cx="456" cy="382" r="18" fill="#dc2626"/>
+    <path d="M520 292c26-20 46 2 32 36" fill="none" stroke="#fff7ed" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g fill="#15803d" opacity="0.7">
+    <ellipse cx="160" cy="160" rx="36" ry="16" transform="rotate(-28 160 160)"/>
+    <ellipse cx="652" cy="472" rx="42" ry="18" transform="rotate(24 652 472)"/>
+  </g>
+</svg>

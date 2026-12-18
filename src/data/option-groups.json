@@ -1,0 +1,338 @@
+[
+  {
+    "id": "og-classic-smash-size",
+    "menuItemId": "item-classic-smash",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-classic-smash-spice",
+    "menuItemId": "item-classic-smash",
+    "name": "Spice Level",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-classic-smash-addons",
+    "menuItemId": "item-classic-smash",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-double-stack-size",
+    "menuItemId": "item-double-stack",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-double-stack-addons",
+    "menuItemId": "item-double-stack",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-crispy-chicken-spice",
+    "menuItemId": "item-crispy-chicken",
+    "name": "Spice Level",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-crispy-chicken-addons",
+    "menuItemId": "item-crispy-chicken",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-mushroom-swiss-size",
+    "menuItemId": "item-mushroom-swiss",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-mushroom-swiss-addons",
+    "menuItemId": "item-mushroom-swiss",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-spicy-jalapeno-spice",
+    "menuItemId": "item-spicy-jalapeno",
+    "name": "Spice Level",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-spicy-jalapeno-addons",
+    "menuItemId": "item-spicy-jalapeno",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-margherita-size",
+    "menuItemId": "item-margherita",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-margherita-crust",
+    "menuItemId": "item-margherita",
+    "name": "Crust",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-margherita-addons",
+    "menuItemId": "item-margherita",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-pepperoni-size",
+    "menuItemId": "item-pepperoni",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-pepperoni-spice",
+    "menuItemId": "item-pepperoni",
+    "name": "Spice Level",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-pepperoni-addons",
+    "menuItemId": "item-pepperoni",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-bbq-chicken-size",
+    "menuItemId": "item-bbq-chicken",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-bbq-chicken-flavor",
+    "menuItemId": "item-bbq-chicken",
+    "name": "Flavor",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-bbq-chicken-addons",
+    "menuItemId": "item-bbq-chicken",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-farmhouse-size",
+    "menuItemId": "item-farmhouse",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-farmhouse-addons",
+    "menuItemId": "item-farmhouse",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-golden-fries-size",
+    "menuItemId": "item-golden-fries",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-golden-fries-addons",
+    "menuItemId": "item-golden-fries",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-loaded-fries-flavor",
+    "menuItemId": "item-loaded-fries",
+    "name": "Flavor",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-loaded-fries-addons",
+    "menuItemId": "item-loaded-fries",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-buffalo-wings-size",
+    "menuItemId": "item-buffalo-wings",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-buffalo-wings-addons",
+    "menuItemId": "item-buffalo-wings",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-honey-wings-size",
+    "menuItemId": "item-honey-wings",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-honey-wings-addons",
+    "menuItemId": "item-honey-wings",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-onion-rings-addons",
+    "menuItemId": "item-onion-rings",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-garden-salad-dressing",
+    "menuItemId": "item-garden-salad",
+    "name": "Dressing",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-solo-combo-drink",
+    "menuItemId": "item-solo-combo",
+    "name": "Drink Choice",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-solo-combo-addons",
+    "menuItemId": "item-solo-combo",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-double-combo-drink",
+    "menuItemId": "item-double-combo",
+    "name": "Drink Choice",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-double-combo-addons",
+    "menuItemId": "item-double-combo",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-family-feast-drink",
+    "menuItemId": "item-family-feast",
+    "name": "Drink Choice",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-family-feast-addons",
+    "menuItemId": "item-family-feast",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-wings-night-flavor",
+    "menuItemId": "item-wings-night",
+    "name": "Flavor",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-wings-night-addons",
+    "menuItemId": "item-wings-night",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-pizza-duo-size",
+    "menuItemId": "item-pizza-duo",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-pizza-duo-addons",
+    "menuItemId": "item-pizza-duo",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-mango-shake-size",
+    "menuItemId": "item-mango-shake",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-mango-shake-addons",
+    "menuItemId": "item-mango-shake",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-choco-shake-size",
+    "menuItemId": "item-choco-shake",
+    "name": "Size",
+    "isRequired": true,
+    "allowMultiple": false
+  },
+  {
+    "id": "og-choco-shake-addons",
+    "menuItemId": "item-choco-shake",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-choco-lava-addons",
+    "menuItemId": "item-choco-lava",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  },
+  {
+    "id": "og-cheesecake-addons",
+    "menuItemId": "item-cheesecake",
+    "name": "Add-ons",
+    "isRequired": false,
+    "allowMultiple": true
+  }
+]

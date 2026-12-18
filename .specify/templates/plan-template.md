@@ -31,7 +31,23 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Mark each gate PASS, FAIL, or N/A (with reason). Any FAIL must be justified in Complexity
+Tracking or the plan is rejected.
+
+- [ ] **I. Approved Stack & Simplicity**: No new dependency, framework, or tooling is
+      introduced. Any addition is explicitly requested and justified.
+- [ ] **II. Modular Architecture**: Structure, styling, business logic, and data/API access
+      are separated into dedicated files; no monolithic module is planned.
+- [ ] **III. Code Quality**: Naming, dead-code removal, and lint/format gates are addressed;
+      no speculative abstraction.
+- [ ] **IV. Error Handling & Resilience**: Empty, loading, invalid-input, and failure states
+      are planned for every user-facing flow.
+- [ ] **V. UI/UX Standards**: Mobile-first breakpoints, design tokens, and WCAG 2.1 AA
+      contrast/accessibility are addressed (or marked N/A for backend-only work).
+- [ ] **VI. Scope Discipline**: The file set in Project Structure is limited to what the
+      feature requires; no unrelated refactor is included.
+- [ ] **VII. Verification First**: Concrete verification steps or tests are listed, covering
+      the happy path plus at least one empty/invalid/failure case.
 
 ## Project Structure
 

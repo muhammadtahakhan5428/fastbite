@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">French fries illustration</title>
+  <desc id="desc">Golden french fries in a red carton.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef9c3"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="506" rx="184" ry="26" fill="#a16207" opacity="0.18"/>
+  <g stroke="#ca8a04" stroke-width="4">
+    <rect x="300" y="130" width="42" height="250" rx="12" fill="#fde047" transform="rotate(-12 321 255)"/>
+    <rect x="352" y="100" width="42" height="280" rx="12" fill="#facc15" transform="rotate(-4 373 240)"/>
+    <rect x="408" y="108" width="42" height="272" rx="12" fill="#fde047" transform="rotate(4 429 244)"/>
+    <rect x="458" y="132" width="42" height="248" rx="12" fill="#facc15" transform="rotate(13 479 256)"/>
+    <rect x="326" y="112" width="38" height="268" rx="12" fill="#fef08a" transform="rotate(-8 345 246)"/>
+    <rect x="430" y="120" width="38" height="260" rx="12" fill="#fef08a" transform="rotate(9 449 250)"/>
+  </g>
+  <path d="M276 286h248l-34 214H310l-34-214Z" fill="#dc2626"/>
+  <path d="M294 340h212l-9 56H303l-9-56Z" fill="#fef3c7"/>
+  <path d="M346 368c18-24 36 22 54 0s36 22 54 0" fill="none" stroke="#b91c1c" stroke-width="10" stroke-linecap="round"/>
+</svg>

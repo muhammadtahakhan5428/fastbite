@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cat-burgers",
+    "name": "Burgers",
+    "slug": "burgers",
+    "sortOrder": 0
+  },
+  {
+    "id": "cat-pizzas",
+    "name": "Pizzas",
+    "slug": "pizzas",
+    "sortOrder": 1
+  },
+  {
+    "id": "cat-sides",
+    "name": "Sides",
+    "slug": "sides",
+    "sortOrder": 2
+  },
+  {
+    "id": "cat-deals",
+    "name": "Deals",
+    "slug": "deals",
+    "sortOrder": 3
+  },
+  {
+    "id": "cat-drinks",
+    "name": "Drinks",
+    "slug": "drinks",
+    "sortOrder": 4
+  },
+  {
+    "id": "cat-desserts",
+    "name": "Desserts",
+    "slug": "desserts",
+    "sortOrder": 5
+  }
+]

@@ -1,0 +1,824 @@
+[
+  {
+    "id": "opt-classic-size-regular",
+    "groupId": "og-classic-smash-size",
+    "label": "Regular",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-classic-size-large",
+    "groupId": "og-classic-smash-size",
+    "label": "Large",
+    "priceModifier": 150
+  },
+  {
+    "id": "opt-classic-spice-mild",
+    "groupId": "og-classic-smash-spice",
+    "label": "Mild",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-classic-spice-medium",
+    "groupId": "og-classic-smash-spice",
+    "label": "Medium",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-classic-spice-hot",
+    "groupId": "og-classic-smash-spice",
+    "label": "Hot",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-classic-addons-cheese",
+    "groupId": "og-classic-smash-addons",
+    "label": "Extra Cheese",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-classic-addons-bacon",
+    "groupId": "og-classic-smash-addons",
+    "label": "Crispy Bacon",
+    "priceModifier": 120
+  },
+  {
+    "id": "opt-classic-addons-patty",
+    "groupId": "og-classic-smash-addons",
+    "label": "Extra Patty",
+    "priceModifier": 250
+  },
+  {
+    "id": "opt-classic-addons-jalapenos",
+    "groupId": "og-classic-smash-addons",
+    "label": "Jalapenos",
+    "priceModifier": 50
+  },
+  {
+    "id": "opt-double-stack-size-regular",
+    "groupId": "og-double-stack-size",
+    "label": "Regular",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-double-stack-size-large",
+    "groupId": "og-double-stack-size",
+    "label": "Large",
+    "priceModifier": 200
+  },
+  {
+    "id": "opt-double-stack-addons-cheese",
+    "groupId": "og-double-stack-addons",
+    "label": "Extra Cheese",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-double-stack-addons-bacon",
+    "groupId": "og-double-stack-addons",
+    "label": "Extra Bacon",
+    "priceModifier": 120
+  },
+  {
+    "id": "opt-double-stack-addons-egg",
+    "groupId": "og-double-stack-addons",
+    "label": "Fried Egg",
+    "priceModifier": 90
+  },
+  {
+    "id": "opt-crispy-spice-mild",
+    "groupId": "og-crispy-chicken-spice",
+    "label": "Mild",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-crispy-spice-hot",
+    "groupId": "og-crispy-chicken-spice",
+    "label": "Hot",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-crispy-spice-extra-hot",
+    "groupId": "og-crispy-chicken-spice",
+    "label": "Extra Hot",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-crispy-addons-cheese",
+    "groupId": "og-crispy-chicken-addons",
+    "label": "Cheese Slice",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-crispy-addons-jalapenos",
+    "groupId": "og-crispy-chicken-addons",
+    "label": "Jalapenos",
+    "priceModifier": 50
+  },
+  {
+    "id": "opt-crispy-addons-sauce",
+    "groupId": "og-crispy-chicken-addons",
+    "label": "Extra Ranch",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-mushroom-size-regular",
+    "groupId": "og-mushroom-swiss-size",
+    "label": "Regular",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-mushroom-size-large",
+    "groupId": "og-mushroom-swiss-size",
+    "label": "Large",
+    "priceModifier": 200
+  },
+  {
+    "id": "opt-mushroom-addons-swiss",
+    "groupId": "og-mushroom-swiss-addons",
+    "label": "Extra Swiss Cheese",
+    "priceModifier": 90
+  },
+  {
+    "id": "opt-mushroom-addons-mushrooms",
+    "groupId": "og-mushroom-swiss-addons",
+    "label": "Extra Mushrooms",
+    "priceModifier": 70
+  },
+  {
+    "id": "opt-mushroom-addons-onions",
+    "groupId": "og-mushroom-swiss-addons",
+    "label": "Grilled Onions",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-jalapeno-spice-mild",
+    "groupId": "og-spicy-jalapeno-spice",
+    "label": "Mild",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-jalapeno-spice-medium",
+    "groupId": "og-spicy-jalapeno-spice",
+    "label": "Medium",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-jalapeno-spice-hot",
+    "groupId": "og-spicy-jalapeno-spice",
+    "label": "Hot",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-jalapeno-addons-pepper-jack",
+    "groupId": "og-spicy-jalapeno-addons",
+    "label": "Pepper Jack Cheese",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-jalapeno-addons-jalapenos",
+    "groupId": "og-spicy-jalapeno-addons",
+    "label": "Extra Jalapenos",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-jalapeno-addons-chipotle",
+    "groupId": "og-spicy-jalapeno-addons",
+    "label": "Chipotle Sauce",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-margherita-size-small",
+    "groupId": "og-margherita-size",
+    "label": "Small (8 inch)",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-margherita-size-medium",
+    "groupId": "og-margherita-size",
+    "label": "Medium (12 inch)",
+    "priceModifier": 300
+  },
+  {
+    "id": "opt-margherita-size-large",
+    "groupId": "og-margherita-size",
+    "label": "Large (16 inch)",
+    "priceModifier": 550
+  },
+  {
+    "id": "opt-margherita-crust-classic",
+    "groupId": "og-margherita-crust",
+    "label": "Classic Crust",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-margherita-crust-thin",
+    "groupId": "og-margherita-crust",
+    "label": "Thin and Crispy",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-margherita-crust-stuffed",
+    "groupId": "og-margherita-crust",
+    "label": "Stuffed Crust",
+    "priceModifier": 250
+  },
+  {
+    "id": "opt-margherita-addons-mozzarella",
+    "groupId": "og-margherita-addons",
+    "label": "Extra Mozzarella",
+    "priceModifier": 150
+  },
+  {
+    "id": "opt-margherita-addons-mushrooms",
+    "groupId": "og-margherita-addons",
+    "label": "Mushrooms",
+    "priceModifier": 100
+  },
+  {
+    "id": "opt-margherita-addons-olives",
+    "groupId": "og-margherita-addons",
+    "label": "Olives",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-margherita-addons-pepperoni",
+    "groupId": "og-margherita-addons",
+    "label": "Pepperoni",
+    "priceModifier": 180
+  },
+  {
+    "id": "opt-pepperoni-size-small",
+    "groupId": "og-pepperoni-size",
+    "label": "Small (8 inch)",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-pepperoni-size-medium",
+    "groupId": "og-pepperoni-size",
+    "label": "Medium (12 inch)",
+    "priceModifier": 350
+  },
+  {
+    "id": "opt-pepperoni-size-large",
+    "groupId": "og-pepperoni-size",
+    "label": "Large (16 inch)",
+    "priceModifier": 600
+  },
+  {
+    "id": "opt-pepperoni-spice-mild",
+    "groupId": "og-pepperoni-spice",
+    "label": "Mild",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-pepperoni-spice-medium",
+    "groupId": "og-pepperoni-spice",
+    "label": "Medium",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-pepperoni-spice-fiery",
+    "groupId": "og-pepperoni-spice",
+    "label": "Fiery",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-pepperoni-addons-cheese",
+    "groupId": "og-pepperoni-addons",
+    "label": "Extra Cheese",
+    "priceModifier": 150
+  },
+  {
+    "id": "opt-pepperoni-addons-jalapenos",
+    "groupId": "og-pepperoni-addons",
+    "label": "Jalapenos",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-pepperoni-addons-garlic-dip",
+    "groupId": "og-pepperoni-addons",
+    "label": "Garlic Dip",
+    "priceModifier": 100
+  },
+  {
+    "id": "opt-bbq-size-small",
+    "groupId": "og-bbq-chicken-size",
+    "label": "Small (8 inch)",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-bbq-size-medium",
+    "groupId": "og-bbq-chicken-size",
+    "label": "Medium (12 inch)",
+    "priceModifier": 350
+  },
+  {
+    "id": "opt-bbq-size-large",
+    "groupId": "og-bbq-chicken-size",
+    "label": "Large (16 inch)",
+    "priceModifier": 600
+  },
+  {
+    "id": "opt-bbq-flavor-smoky",
+    "groupId": "og-bbq-chicken-flavor",
+    "label": "Smoky BBQ",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-bbq-flavor-honey",
+    "groupId": "og-bbq-chicken-flavor",
+    "label": "Honey BBQ",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-bbq-flavor-spicy",
+    "groupId": "og-bbq-chicken-flavor",
+    "label": "Spicy BBQ",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-bbq-addons-cheese",
+    "groupId": "og-bbq-chicken-addons",
+    "label": "Extra Cheese",
+    "priceModifier": 150
+  },
+  {
+    "id": "opt-bbq-addons-onion",
+    "groupId": "og-bbq-chicken-addons",
+    "label": "Red Onion",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-bbq-addons-coriander",
+    "groupId": "og-bbq-chicken-addons",
+    "label": "Coriander Drizzle",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-farmhouse-size-small",
+    "groupId": "og-farmhouse-size",
+    "label": "Small (8 inch)",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-farmhouse-size-medium",
+    "groupId": "og-farmhouse-size",
+    "label": "Medium (12 inch)",
+    "priceModifier": 300
+  },
+  {
+    "id": "opt-farmhouse-size-large",
+    "groupId": "og-farmhouse-size",
+    "label": "Large (16 inch)",
+    "priceModifier": 550
+  },
+  {
+    "id": "opt-farmhouse-addons-cheese",
+    "groupId": "og-farmhouse-addons",
+    "label": "Extra Cheese",
+    "priceModifier": 150
+  },
+  {
+    "id": "opt-farmhouse-addons-mushrooms",
+    "groupId": "og-farmhouse-addons",
+    "label": "Extra Mushrooms",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-farmhouse-addons-olives",
+    "groupId": "og-farmhouse-addons",
+    "label": "Extra Olives",
+    "priceModifier": 70
+  },
+  {
+    "id": "opt-fries-size-regular",
+    "groupId": "og-golden-fries-size",
+    "label": "Regular",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-fries-size-large",
+    "groupId": "og-golden-fries-size",
+    "label": "Large",
+    "priceModifier": 120
+  },
+  {
+    "id": "opt-fries-addons-cheese-sauce",
+    "groupId": "og-golden-fries-addons",
+    "label": "Cheese Sauce",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-fries-addons-garlic-mayo",
+    "groupId": "og-golden-fries-addons",
+    "label": "Garlic Mayo",
+    "priceModifier": 50
+  },
+  {
+    "id": "opt-fries-addons-chili-mayo",
+    "groupId": "og-golden-fries-addons",
+    "label": "Chili Mayo",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-loaded-fries-flavor-classic",
+    "groupId": "og-loaded-fries-flavor",
+    "label": "Classic Cheese",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-loaded-fries-flavor-spicy",
+    "groupId": "og-loaded-fries-flavor",
+    "label": "Spicy Jalapeno",
+    "priceModifier": 50
+  },
+  {
+    "id": "opt-loaded-fries-addons-chicken",
+    "groupId": "og-loaded-fries-addons",
+    "label": "Grilled Chicken",
+    "priceModifier": 180
+  },
+  {
+    "id": "opt-loaded-fries-addons-cheese",
+    "groupId": "og-loaded-fries-addons",
+    "label": "Extra Cheese",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-loaded-fries-addons-jalapenos",
+    "groupId": "og-loaded-fries-addons",
+    "label": "Extra Jalapenos",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-buffalo-wings-size-6",
+    "groupId": "og-buffalo-wings-size",
+    "label": "6 Pieces",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-buffalo-wings-size-12",
+    "groupId": "og-buffalo-wings-size",
+    "label": "12 Pieces",
+    "priceModifier": 480
+  },
+  {
+    "id": "opt-buffalo-wings-addons-ranch",
+    "groupId": "og-buffalo-wings-addons",
+    "label": "Extra Ranch Dip",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-buffalo-wings-addons-blue-cheese",
+    "groupId": "og-buffalo-wings-addons",
+    "label": "Blue Cheese Dip",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-buffalo-wings-addons-celery",
+    "groupId": "og-buffalo-wings-addons",
+    "label": "Celery Sticks",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-honey-wings-size-6",
+    "groupId": "og-honey-wings-size",
+    "label": "6 Pieces",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-honey-wings-size-12",
+    "groupId": "og-honey-wings-size",
+    "label": "12 Pieces",
+    "priceModifier": 480
+  },
+  {
+    "id": "opt-honey-wings-addons-ranch",
+    "groupId": "og-honey-wings-addons",
+    "label": "Ranch Dip",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-honey-wings-addons-extra-sauce",
+    "groupId": "og-honey-wings-addons",
+    "label": "Extra Honey Garlic",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-honey-wings-addons-sesame",
+    "groupId": "og-honey-wings-addons",
+    "label": "Sesame Seeds",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-onion-rings-addons-smoky-dip",
+    "groupId": "og-onion-rings-addons",
+    "label": "Smoky Dip",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-onion-rings-addons-cheese-sauce",
+    "groupId": "og-onion-rings-addons",
+    "label": "Cheese Sauce",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-onion-rings-addons-ranch",
+    "groupId": "og-onion-rings-addons",
+    "label": "Ranch Dip",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-salad-dressing-lemon-herb",
+    "groupId": "og-garden-salad-dressing",
+    "label": "Lemon Herb",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-salad-dressing-ranch",
+    "groupId": "og-garden-salad-dressing",
+    "label": "Ranch",
+    "priceModifier": 50
+  },
+  {
+    "id": "opt-salad-dressing-olive-oil",
+    "groupId": "og-garden-salad-dressing",
+    "label": "Olive Oil",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-solo-combo-drink-cola",
+    "groupId": "og-solo-combo-drink",
+    "label": "Classic Cola",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-solo-combo-drink-lemon-lime",
+    "groupId": "og-solo-combo-drink",
+    "label": "Lemon-Lime Fizz",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-solo-combo-drink-iced-tea",
+    "groupId": "og-solo-combo-drink",
+    "label": "Peach Iced Tea",
+    "priceModifier": 30
+  },
+  {
+    "id": "opt-solo-combo-addons-fries",
+    "groupId": "og-solo-combo-addons",
+    "label": "Extra Fries",
+    "priceModifier": 220
+  },
+  {
+    "id": "opt-solo-combo-addons-shake",
+    "groupId": "og-solo-combo-addons",
+    "label": "Upgrade to Shake",
+    "priceModifier": 150
+  },
+  {
+    "id": "opt-solo-combo-addons-sauce",
+    "groupId": "og-solo-combo-addons",
+    "label": "Extra Sauce",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-double-combo-drink-cola",
+    "groupId": "og-double-combo-drink",
+    "label": "Classic Cola",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-double-combo-drink-lemon-lime",
+    "groupId": "og-double-combo-drink",
+    "label": "Lemon-Lime Fizz",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-double-combo-drink-shake",
+    "groupId": "og-double-combo-drink",
+    "label": "Chocolate Shake",
+    "priceModifier": 120
+  },
+  {
+    "id": "opt-double-combo-addons-fries",
+    "groupId": "og-double-combo-addons",
+    "label": "Extra Fries",
+    "priceModifier": 220
+  },
+  {
+    "id": "opt-double-combo-addons-patty",
+    "groupId": "og-double-combo-addons",
+    "label": "Extra Patty",
+    "priceModifier": 250
+  },
+  {
+    "id": "opt-double-combo-addons-dessert",
+    "groupId": "og-double-combo-addons",
+    "label": "Add Lava Cake",
+    "priceModifier": 350
+  },
+  {
+    "id": "opt-family-feast-drink-cola",
+    "groupId": "og-family-feast-drink",
+    "label": "Classic Cola",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-family-feast-drink-lemon-lime",
+    "groupId": "og-family-feast-drink",
+    "label": "Lemon-Lime Fizz",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-family-feast-drink-iced-tea",
+    "groupId": "og-family-feast-drink",
+    "label": "Peach Iced Tea",
+    "priceModifier": 20
+  },
+  {
+    "id": "opt-family-feast-addons-pizza",
+    "groupId": "og-family-feast-addons",
+    "label": "Extra Medium Pizza",
+    "priceModifier": 500
+  },
+  {
+    "id": "opt-family-feast-addons-dessert",
+    "groupId": "og-family-feast-addons",
+    "label": "Extra Dessert",
+    "priceModifier": 280
+  },
+  {
+    "id": "opt-family-feast-addons-wings",
+    "groupId": "og-family-feast-addons",
+    "label": "Extra Wings",
+    "priceModifier": 480
+  },
+  {
+    "id": "opt-wings-night-flavor-buffalo",
+    "groupId": "og-wings-night-flavor",
+    "label": "Buffalo",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-wings-night-flavor-honey",
+    "groupId": "og-wings-night-flavor",
+    "label": "Honey Garlic",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-wings-night-flavor-mixed",
+    "groupId": "og-wings-night-flavor",
+    "label": "Mixed",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-wings-night-addons-ranch",
+    "groupId": "og-wings-night-addons",
+    "label": "Extra Ranch",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-wings-night-addons-cheese-sauce",
+    "groupId": "og-wings-night-addons",
+    "label": "Extra Cheese Sauce",
+    "priceModifier": 80
+  },
+  {
+    "id": "opt-wings-night-addons-shake",
+    "groupId": "og-wings-night-addons",
+    "label": "Upgrade to Shake",
+    "priceModifier": 100
+  },
+  {
+    "id": "opt-pizza-duo-size-small",
+    "groupId": "og-pizza-duo-size",
+    "label": "Small (8 inch)",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-pizza-duo-size-medium",
+    "groupId": "og-pizza-duo-size",
+    "label": "Medium (12 inch)",
+    "priceModifier": 400
+  },
+  {
+    "id": "opt-pizza-duo-size-large",
+    "groupId": "og-pizza-duo-size",
+    "label": "Large (16 inch)",
+    "priceModifier": 750
+  },
+  {
+    "id": "opt-pizza-duo-addons-cheese",
+    "groupId": "og-pizza-duo-addons",
+    "label": "Extra Cheese",
+    "priceModifier": 150
+  },
+  {
+    "id": "opt-pizza-duo-addons-wings",
+    "groupId": "og-pizza-duo-addons",
+    "label": "Add Wings",
+    "priceModifier": 590
+  },
+  {
+    "id": "opt-pizza-duo-addons-dessert",
+    "groupId": "og-pizza-duo-addons",
+    "label": "Add Lava Cake",
+    "priceModifier": 350
+  },
+  {
+    "id": "opt-mango-shake-size-regular",
+    "groupId": "og-mango-shake-size",
+    "label": "Regular",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-mango-shake-size-large",
+    "groupId": "og-mango-shake-size",
+    "label": "Large",
+    "priceModifier": 100
+  },
+  {
+    "id": "opt-mango-shake-addons-cream",
+    "groupId": "og-mango-shake-addons",
+    "label": "Whipped Cream",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-mango-shake-addons-mango",
+    "groupId": "og-mango-shake-addons",
+    "label": "Extra Mango",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-mango-shake-addons-nuts",
+    "groupId": "og-mango-shake-addons",
+    "label": "Crushed Nuts",
+    "priceModifier": 50
+  },
+  {
+    "id": "opt-choco-shake-size-regular",
+    "groupId": "og-choco-shake-size",
+    "label": "Regular",
+    "priceModifier": 0
+  },
+  {
+    "id": "opt-choco-shake-size-large",
+    "groupId": "og-choco-shake-size",
+    "label": "Large",
+    "priceModifier": 100
+  },
+  {
+    "id": "opt-choco-shake-addons-cream",
+    "groupId": "og-choco-shake-addons",
+    "label": "Whipped Cream",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-choco-shake-addons-chips",
+    "groupId": "og-choco-shake-addons",
+    "label": "Chocolate Chips",
+    "priceModifier": 50
+  },
+  {
+    "id": "opt-choco-shake-addons-sauce",
+    "groupId": "og-choco-shake-addons",
+    "label": "Extra Chocolate Sauce",
+    "priceModifier": 30
+  },
+  {
+    "id": "opt-choco-lava-addons-ice-cream",
+    "groupId": "og-choco-lava-addons",
+    "label": "Vanilla Ice Cream",
+    "priceModifier": 120
+  },
+  {
+    "id": "opt-choco-lava-addons-sauce",
+    "groupId": "og-choco-lava-addons",
+    "label": "Extra Chocolate Sauce",
+    "priceModifier": 40
+  },
+  {
+    "id": "opt-choco-lava-addons-nuts",
+    "groupId": "og-choco-lava-addons",
+    "label": "Crushed Nuts",
+    "priceModifier": 60
+  },
+  {
+    "id": "opt-cheesecake-addons-strawberry",
+    "groupId": "og-cheesecake-addons",
+    "label": "Strawberry Topping",
+    "priceModifier": 70
+  },
+  {
+    "id": "opt-cheesecake-addons-ice-cream",
+    "groupId": "og-cheesecake-addons",
+    "label": "Vanilla Ice Cream",
+    "priceModifier": 120
+  },
+  {
+    "id": "opt-cheesecake-addons-chocolate",
+    "groupId": "og-cheesecake-addons",
+    "label": "Chocolate Drizzle",
+    "priceModifier": 40
+  }
+]

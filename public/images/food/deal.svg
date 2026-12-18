@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Family deal illustration</title>
+  <desc id="desc">A meal box with a burger, fries, and a drink for sharing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b42318"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="150" cy="124" r="74" fill="#ffffff" opacity="0.08"/>
+  <circle cx="664" cy="484" r="112" fill="#ffffff" opacity="0.08"/>
+  <text x="400" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="800" fill="#fde68a">FASTBITE DEAL</text>
+  <path d="M208 286h384l48 204H160l48-204Z" fill="#dc2626"/>
+  <path d="M208 286h384l14 58H194l14-58Z" fill="#fef3c7"/>
+  <rect x="256" y="202" width="116" height="82" rx="22" fill="#d97706"/>
+  <rect x="248" y="274" width="132" height="24" rx="12" fill="#65a30d"/>
+  <rect x="252" y="292" width="124" height="28" rx="12" fill="#7c2d12"/>
+  <g>
+    <rect x="404" y="176" width="30" height="116" rx="10" fill="#fde047" transform="rotate(-10 419 234)"/>
+    <rect x="440" y="164" width="30" height="128" rx="10" fill="#facc15" transform="rotate(8 455 228)"/>
+    <rect x="472" y="186" width="28" height="106" rx="10" fill="#fde047" transform="rotate(18 486 239)"/>
+    <path d="M396 268h108l-16 92h-76l-16-92Z" fill="#f97316"/>
+  </g>
+  <g>
+    <path d="M502 230h68l-10 90h-48l-10-90Z" fill="#0891b2"/>
+    <rect x="536" y="166" width="16" height="66" rx="8" fill="#dc2626" transform="rotate(16 544 199)"/>
+    <path d="M506 230h60l-4 14h-52l-4-14Z" fill="#ffffff"/>
+  </g>
+  <text x="400" y="466" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="800" fill="#fde68a">SHARE THE CRUNCH</text>
+</svg>
