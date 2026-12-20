@@ -106,7 +106,7 @@ src/
   localStorage order storage from the runtime path.
   **Verify**: checkout creates an order through FastAPI, cart clears only on success, and the order
   page can reload by order number.
-- [ ] **M010** Build the contact page form and submit it to the MySQL-backed contact API.
+- [x] **M010** Build the contact page form and submit it to the MySQL-backed contact API.
   **Verify**: valid submission shows success; validation and server failures show field or inline
   errors; no message is lost on retry.
 - [ ] **M011** Update `README.md`, `AGENTS.md`, constitution/plan references, and env examples for

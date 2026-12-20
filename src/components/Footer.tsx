@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCatalogData } from "@/context/CatalogContext";
 
 export default function Footer() {
@@ -27,6 +28,11 @@ export default function Footer() {
             </a>
           </p>
           <p className="mt-1">Cash on delivery or pickup.</p>
+          <p className="mt-1">
+            <Link href="/contact" className="font-semibold text-accent hover:underline">
+              Contact us
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

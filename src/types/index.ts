@@ -24,6 +24,8 @@ export type {
   SelectedOption,
 } from "./cart";
 
+export type { ContactMessage, ContactPayload } from "./contact";
+
 export type {
   DeliveryArea,
   Order,

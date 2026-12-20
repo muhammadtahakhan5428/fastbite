@@ -24,12 +24,15 @@ export default function Navbar() {
           className="hidden items-center gap-6 text-sm font-semibold text-muted sm:flex"
           aria-label="Primary"
         >
-          <a className="transition-colors hover:text-text" href="#menu">
+          <Link className="transition-colors hover:text-text" href="/#menu">
             Menu
-          </a>
-          <a className="transition-colors hover:text-text" href="#deal">
+          </Link>
+          <Link className="transition-colors hover:text-text" href="/#deal">
             Today&apos;s deal
-          </a>
+          </Link>
+          <Link className="transition-colors hover:text-text" href="/contact">
+            Contact
+          </Link>
         </nav>
 
         <button
