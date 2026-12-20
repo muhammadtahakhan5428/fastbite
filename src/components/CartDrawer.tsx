@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import CheckoutForm from "@/components/CheckoutForm";
 import { useCart } from "@/context/CartContext";
-import { storeConfig } from "@/data";
-import { formatPrice } from "@/lib/format";
+import { useCatalogData } from "@/context/CatalogContext";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 
 type CheckoutStep = "cart" | "checkout" | "confirmed";
 
@@ -20,6 +20,8 @@ export default function CartDrawer() {
     removeItem,
     clearCart,
   } = useCart();
+  const { store } = useCatalogData();
+  const formatPrice = useFormatPrice();
   const [step, setStep] = useState<CheckoutStep>("cart");
   const [confirmed, setConfirmed] = useState<{
     number: string;
@@ -230,8 +232,8 @@ export default function CartDrawer() {
             <p className="text-sm text-muted">
               Your order{" "}
               <span className="font-bold text-text">{confirmed.number}</span> has
-              been received. Estimated time: {storeConfig.estimatedTimeMin}&ndash;
-              {storeConfig.estimatedTimeMax} minutes.
+              been received. Estimated time: {store.estimatedTimeMin}&ndash;
+              {store.estimatedTimeMax} minutes.
             </p>
             <p className="text-base font-black text-text">
               Total: {formatPrice(confirmed.total)}

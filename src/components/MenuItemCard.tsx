@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { formatPrice } from "@/lib/format";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 import type { MenuItem } from "@/types";
 
 interface MenuItemCardProps {
@@ -15,6 +17,8 @@ export default function MenuItemCard({
   onCustomize,
   onAdd,
 }: MenuItemCardProps) {
+  const formatPrice = useFormatPrice();
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover">
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-muted">

@@ -3,23 +3,24 @@
 import { useMemo, useState } from "react";
 import CustomizeModal from "@/components/CustomizeModal";
 import MenuItemCard from "@/components/MenuItemCard";
-import { categories, menuItems, optionGroups } from "@/data";
 import { useCart } from "@/context/CartContext";
+import { useCatalogData } from "@/context/CatalogContext";
 import type { MenuItem } from "@/types";
 
 export default function MenuBrowser() {
   const [activeCategoryId, setActiveCategoryId] = useState("all");
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const { addItem, openCart } = useCart();
+  const { categories, menuItems, optionGroups } = useCatalogData();
 
   const sortedCategories = useMemo(
     () => [...categories].sort((a, b) => a.sortOrder - b.sortOrder),
-    [],
+    [categories],
   );
 
   const customizableIds = useMemo(
     () => new Set(optionGroups.map((group) => group.menuItemId)),
-    [],
+    [optionGroups],
   );
 
   const visibleItems = useMemo(
@@ -27,7 +28,7 @@ export default function MenuBrowser() {
       activeCategoryId === "all"
         ? menuItems
         : menuItems.filter((item) => item.categoryId === activeCategoryId),
-    [activeCategoryId],
+    [activeCategoryId, menuItems],
   );
 
   function handleQuickAdd(item: MenuItem) {

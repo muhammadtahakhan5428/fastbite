@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { formatPrice } from "@/lib/format";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 
 type OrderType = "DELIVERY" | "PICKUP";
 
@@ -22,6 +22,7 @@ export default function CheckoutForm({
   onBack,
   onPlaced,
 }: CheckoutFormProps) {
+  const formatPrice = useFormatPrice();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [orderType, setOrderType] = useState<OrderType>("DELIVERY");

@@ -16,13 +16,13 @@ import type {
   StoreConfig,
 } from "@/types";
 
-export const categories = categoriesData as Category[];
-export const menuItems = menuItemsData as MenuItem[];
-export const optionGroups = optionGroupsData as ItemOptionGroup[];
-export const options = optionsData as ItemOption[];
-export const storeConfig = storeData as StoreConfig;
-export const deliveryAreas = deliveryAreasData as DeliveryArea[];
-export const reviews = reviewsData as Review[];
+const categories = categoriesData as Category[];
+const menuItems = menuItemsData as MenuItem[];
+const optionGroups = optionGroupsData as ItemOptionGroup[];
+const options = optionsData as ItemOption[];
+const storeConfig = storeData as StoreConfig;
+const deliveryAreas = deliveryAreasData as DeliveryArea[];
+const reviews = reviewsData as Review[];
 
 /**
  * Local catalog used only as a development fallback when the FastAPI backend
@@ -38,13 +38,3 @@ export const fallbackCatalog: CatalogData = {
   deliveryAreas,
   reviews,
 };
-
-export const getOptionGroupsForItem = (menuItemId: string): ItemOptionGroup[] =>
-  optionGroups.filter((group) => group.menuItemId === menuItemId);
-
-export const getOptionsForGroup = (groupId: string): ItemOption[] =>
-  options.filter((option) => option.groupId === groupId);
-
-export const featuredDeal: MenuItem | undefined =
-  menuItems.find((item) => item.isDeal && item.isFeatured) ??
-  menuItems.find((item) => item.isDeal);

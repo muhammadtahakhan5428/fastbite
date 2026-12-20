@@ -99,7 +99,7 @@ src/
 - [x] **M007** Add typed frontend API client and catalog provider; keep local data only as a
   development fallback when the API is unavailable.
   **Verify**: `npx tsc --noEmit` exits 0; the app shows a loading state and a retryable error state.
-- [ ] **M008** Migrate home/menu/customization UI from static imports to the catalog API.
+- [x] **M008** Migrate home/menu/customization UI from static imports to the catalog API.
   **Verify**: menu, category filters, options, and hero deal render from FastAPI data; backend
   outage shows a retry state instead of a blank page.
 - [ ] **M009** Migrate checkout and order confirmation to the FastAPI orders API; remove

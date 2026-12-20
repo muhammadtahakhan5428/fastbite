@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
-import { getOptionGroupsForItem, getOptionsForGroup } from "@/data";
-import { formatPrice } from "@/lib/format";
+import { useCatalog } from "@/context/CatalogContext";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 import type {
   ItemOption,
   ItemOptionGroup,
@@ -17,24 +17,16 @@ interface CustomizeModalProps {
   onClose: () => void;
 }
 
-function getDefaultSelections(item: MenuItem): Record<string, string[]> {
-  const defaults: Record<string, string[]> = {};
-  for (const group of getOptionGroupsForItem(item.id)) {
-    if (!group.isRequired) continue;
-    const firstOption = getOptionsForGroup(group.id)[0];
-    if (firstOption) defaults[group.id] = [firstOption.id];
-  }
-  return defaults;
-}
-
 export default function CustomizeModal({ item, onClose }: CustomizeModalProps) {
   const { addItem, openCart } = useCart();
+  const { getOptionGroupsForItem, getOptionsForGroup } = useCatalog();
+  const formatPrice = useFormatPrice();
   const [quantity, setQuantity] = useState(1);
-  const [selections, setSelections] = useState<Record<string, string[]>>(() =>
-    getDefaultSelections(item),
-  );
 
-  const groups = useMemo(() => getOptionGroupsForItem(item.id), [item.id]);
+  const groups = useMemo(
+    () => getOptionGroupsForItem(item.id),
+    [getOptionGroupsForItem, item.id],
+  );
 
   const optionsByGroup = useMemo(() => {
     const map: Record<string, ItemOption[]> = {};
@@ -42,7 +34,17 @@ export default function CustomizeModal({ item, onClose }: CustomizeModalProps) {
       map[group.id] = getOptionsForGroup(group.id);
     }
     return map;
-  }, [groups]);
+  }, [getOptionsForGroup, groups]);
+
+  const [selections, setSelections] = useState<Record<string, string[]>>(() => {
+    const defaults: Record<string, string[]> = {};
+    for (const group of groups) {
+      if (!group.isRequired) continue;
+      const firstOption = optionsByGroup[group.id]?.[0];
+      if (firstOption) defaults[group.id] = [firstOption.id];
+    }
+    return defaults;
+  });
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {

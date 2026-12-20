@@ -1,8 +1,9 @@
-import { storeConfig } from "@/data";
+import type { StoreConfig } from "@/types";
 
-const currency = storeConfig.currency;
-
-export function formatPrice(amount: number): string {
+export function formatPrice(
+  amount: number,
+  currency: StoreConfig["currency"],
+): string {
   const value = new Intl.NumberFormat(currency.locale, {
     minimumFractionDigits: currency.fractionDigits,
     maximumFractionDigits: currency.fractionDigits,

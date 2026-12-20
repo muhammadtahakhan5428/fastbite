@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
-import { featuredDeal } from "@/data";
-import { formatPrice } from "@/lib/format";
+import { useCatalog } from "@/context/CatalogContext";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 
 export default function Hero() {
+  const { featuredDeal } = useCatalog();
+  const formatPrice = useFormatPrice();
+
   return (
     <section className="mx-auto w-full max-w-content px-4 pt-6 sm:px-6 sm:pt-8">
       <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-accent via-accent to-accent-strong p-6 text-accent-foreground shadow-card sm:p-10 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10">
