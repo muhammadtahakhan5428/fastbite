@@ -1,8 +1,11 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.router import api_router
 from app.core.config import get_settings
+from app.db.postgres import DatabaseNotConfiguredError
 
 
 def create_app() -> FastAPI:
@@ -16,6 +19,19 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.exception_handler(DatabaseNotConfiguredError)
+    async def database_not_configured_handler(
+        _request: Request, exc: DatabaseNotConfiguredError
+    ) -> JSONResponse:
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error_handler(_request: Request, _exc: SQLAlchemyError) -> JSONResponse:
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Database is unavailable right now. Please try again."},
+        )
 
     app.include_router(api_router, prefix=settings.api_prefix)
 

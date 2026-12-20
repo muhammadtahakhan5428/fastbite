@@ -82,7 +82,7 @@ src/
   `src/data/*.json` catalog into Neon Postgres.
   **Verify**: models import cleanly; migration creates every catalog/order table; seed script is
   idempotent and reports record counts.
-- [ ] **M003** Add catalog API: categories, menu items with option groups/options, store config,
+- [x] **M003** Add catalog API: categories, menu items with option groups/options, store config,
   delivery areas, reviews, and promo validation.
   **Verify**: `GET /api/catalog` returns the seeded catalog; `POST /api/promos/validate` accepts a
   valid code and rejects unknown/expired/ineligible codes.
