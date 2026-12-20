@@ -44,6 +44,11 @@ Use only the approved project stack and its already-declared dependencies.
 
 - The approved stack is the one recorded in the feature plan's Technical Context (or the
   repository README once it exists). It MUST be treated as the single source of truth.
+- FastBite's approved stack (amended 2026-12-20): Next.js App Router + React + TypeScript +
+  Tailwind CSS; FastAPI + Pydantic v2 + SQLAlchemy 2 + Alembic + Uvicorn; Neon Postgres for
+  catalog, store config, delivery areas, promos, and orders; MySQL for contact messages only;
+  ImageKit for image auth/upload. Browser code calls FastAPI only; local `src/data` JSON is a
+  development fallback, not the production data source.
 - New runtime, build, or tooling dependencies MUST NOT be added unless the user explicitly
   requests them. If a dependency appears necessary, stop and ask, stating: the package, why
   the language standard library and existing dependencies are insufficient, the added
@@ -224,4 +229,8 @@ Work proceeds through: clarify → specify → plan → tasks → implement → 
 - **Runtime guidance**: Agent and contributor behavior is defined in `opencode.md`; templates
   under `.specify/templates/` MUST stay consistent with this document.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
+**Version**: 1.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-20
+
+**Amendment 1.1.0 (2026-12-20)**: Updated Technology & Dependency Constraints to record the
+owner-approved full-stack migration to Next.js + FastAPI, Neon Postgres, MySQL contact storage,
+and ImageKit. Core principles I-VII are unchanged.

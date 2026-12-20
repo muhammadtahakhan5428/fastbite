@@ -1,36 +1,192 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FastBite
 
-## Getting Started
+FastBite is a full-stack fast-food ordering site:
 
-First, run the development server:
+- **Frontend:** Next.js App Router, React, TypeScript, Tailwind CSS (`src/`)
+- **Backend:** FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, Uvicorn (`backend/`)
+- **Primary database:** Neon Postgres for catalog, store config, delivery areas, promos, and orders
+- **Contact database:** MySQL for contact messages only (`contact_messages`)
+- **Images:** ImageKit signing/upload service, with local SVG assets kept as fallback
+
+The browser only talks to FastAPI. Database URLs, ImageKit keys, and other secrets live in the
+repository-root `.env` and are never committed.
+
+## Prerequisites
+
+- Node.js 20+ and npm
+- Python 3.11+
+- A Neon Postgres database URL
+- A MySQL database URL (for the contact form)
+- ImageKit account/keys (optional; required for `/api/imagekit/auth` and image uploads)
+
+## 1. Configure environment variables
+
+Copy the example file at the repository root and fill in real values:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Windows PowerShell / cmd
+copy .env.example .env
+
+# macOS / Linux
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Required variables:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```dotenv
+# Frontend
+NEXT_PUBLIC_API_URL=http://localhost:8000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# FastAPI
+APP_ENV=development
+CORS_ORIGINS=http://localhost:3000
 
-## Learn More
+# Neon Postgres
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DB?sslmode=require
 
-To learn more about Next.js, take a look at the following resources:
+# MySQL (contact messages)
+CONTACT_DATABASE_URL=mysql+pymysql://USER:PASSWORD@HOST:3306/DB
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# ImageKit
+IMAGEKIT_PUBLIC_KEY=
+IMAGEKIT_PRIVATE_KEY=
+IMAGEKIT_URL_ENDPOINT=
+IMAGEKIT_FOLDER=/fastbite/food
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`NEXT_PUBLIC_API_URL` is read by Next.js; restart the dev server after changing it. The FastAPI
+settings loader reads `.env` from the repository root (or the parent directory when run from
+`backend/`).
 
-## Deploy on Vercel
+## 2. Set up the backend
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+From the repository root:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r backend\requirements.txt
+```
+
+macOS/Linux equivalents:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+```
+
+### Run Neon Postgres migrations and seed the catalog
+
+```powershell
+.\.venv\Scripts\alembic.exe -c backend\alembic.ini upgrade head
+.\.venv\Scripts\python.exe backend\scripts\seed_postgres.py
+```
+
+macOS/Linux:
+
+```bash
+.venv/bin/alembic -c backend/alembic.ini upgrade head
+.venv/bin/python backend/scripts/seed_postgres.py
+```
+
+`seed_postgres.py` is idempotent and loads the JSON files in `src/data/` into Postgres. It prints
+the row count for each table.
+
+### Create the MySQL contact table
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\init_contact_mysql.py
+```
+
+macOS/Linux:
+
+```bash
+.venv/bin/python backend/scripts/init_contact_mysql.py
+```
+
+### Optional: upload catalog images to ImageKit
+
+After setting the ImageKit variables in `.env`:
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\upload_images_to_imagekit.py
+```
+
+The script uploads each unique local food SVG, updates `menu_items.image_url` in Postgres, and
+skips items already pointing at the configured ImageKit endpoint on reruns.
+
+### Start the FastAPI server
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+macOS/Linux:
+
+```bash
+.venv/bin/python -m uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+- API root: `http://localhost:8000/`
+- Health check: `http://localhost:8000/api/health`
+- OpenAPI docs: `http://localhost:8000/docs`
+
+The health endpoint works without database credentials so you can verify the API is running.
+Catalog, order, contact, and ImageKit endpoints require the matching variables in `.env`.
+
+## 3. Start the frontend
+
+In a separate terminal, from the repository root:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+In development, if the FastAPI API is unreachable, the menu provider falls back to the local JSON
+catalog in `src/data/` and shows a retry banner. In production builds there is no fallback: the UI
+shows a retryable error state instead.
+
+## API endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | API health and integration-configured flags |
+| `GET` | `/api/catalog` | Categories, menu items, option groups/options, store config, delivery areas, reviews |
+| `POST` | `/api/promos/validate` | Validate a promo code against a subtotal |
+| `POST` | `/api/orders` | Create an order with server-side pricing and validation |
+| `GET` | `/api/orders/{order_number}` | Look up an order by its order number |
+| `POST` | `/api/contact` | Store a contact message in MySQL |
+| `GET` | `/api/imagekit/auth` | Return ImageKit upload auth parameters |
+
+## Frontend routes
+
+- `/` — hero, category-filtered menu, customization modal, cart drawer, checkout
+- `/order/[orderNumber]` — order confirmation and status page
+- `/contact` — contact form backed by MySQL
+
+## Verification
+
+```bash
+# Frontend
+npm run typecheck
+npm run build
+npm run lint
+
+# Backend
+python -m compileall backend
+```
+
+There is no automated test runner configured yet. Verify flows manually against the API using
+`/docs`, or run the API against a local test database as described in
+`specs/002-fullstack-migration/plan.md`.
+
+## Security notes
+
+- Never commit `.env`, `.env.local`, database URLs, or ImageKit keys. `.gitignore` excludes env
+  files, `.venv/`, `__pycache__/`, build output, and `node_modules/`.
+- Commit only `.env.example` with placeholder values.
+- Rotate any credential that is accidentally exposed.

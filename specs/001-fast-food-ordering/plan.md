@@ -1,5 +1,10 @@
 # Implementation Plan: FastBite Online Ordering Website (Phase 1 Customer Storefront)
 
+> **Superseded for runtime work**: The owner approved a full-stack migration to FastAPI + Neon
+> Postgres + ImageKit + MySQL contact storage. Use
+> [`specs/002-fullstack-migration/plan.md`](../002-fullstack-migration/plan.md) for the current
+> architecture, setup commands, and task list. This file remains the historical Phase 1 plan.
+
 **Branch**: `001-fast-food-ordering` | **Date**: 2026-12-17 | **Spec**: [spec.md](./spec.md)
 **Input**: Feature specification from `/specs/001-fast-food-ordering/spec.md`
 

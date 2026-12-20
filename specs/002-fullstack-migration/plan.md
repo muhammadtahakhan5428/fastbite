@@ -51,23 +51,25 @@ backend/
 ├── app/
 │   ├── main.py
 │   ├── core/config.py
-│   ├── db/{postgres.py,mysql.py,base.py}
-│   ├── models/{catalog.py,order.py,contact.py}
-│   ├── schemas/{catalog.py,order.py,contact.py}
+│   ├── db/{base.py,postgres.py}
+│   ├── models/{catalog.py,contact.py}
+│   ├── schemas/{common.py,catalog.py,order.py,contact.py,imagekit.py}
 │   ├── api/routes/{health.py,catalog.py,orders.py,contact.py,imagekit.py}
-│   └── services/{pricing.py,promo.py,imagekit.py,order_number.py}
-├── alembic/
-├── scripts/seed_postgres.py
-├── scripts/upload_images_to_imagekit.py
+│   └── services/{promo.py,orders.py,imagekit.py}
+├── alembic/{env.py,versions/0001_initial_schema.py}
+├── scripts/{seed_postgres.py,init_contact_mysql.py,upload_images_to_imagekit.py}
 ├── alembic.ini
+├── README.md
 └── requirements.txt
 
 src/
-├── app/                    # existing App Router pages
-├── components/             # existing UI, migrated to API data
-├── context/                # cart + catalog providers
-├── lib/api.ts              # typed FastAPI client
+├── app/                    # /, /contact, /order/[orderNumber]
+├── components/             # UI + CatalogGate + order/contact views
+├── context/                # CartContext + CatalogContext
+├── hooks/                  # useFormatPrice
+├── lib/                    # api.ts + format.ts
 ├── services/               # catalog/order/contact API calls
+├── data/                   # local JSON fallback (dev only)
 └── types/                  # shared frontend contracts
 ```
 
@@ -109,7 +111,7 @@ src/
 - [x] **M010** Build the contact page form and submit it to the MySQL-backed contact API.
   **Verify**: valid submission shows success; validation and server failures show field or inline
   errors; no message is lost on retry.
-- [ ] **M011** Update `README.md`, `AGENTS.md`, constitution/plan references, and env examples for
+- [x] **M011** Update `README.md`, `AGENTS.md`, constitution/plan references, and env examples for
   the new stack and local run commands.
   **Verify**: a new developer can start frontend, backend, migrations, and seed from the README.
 - [ ] **M012** Run final verification: Python compile/import checks, frontend typecheck/lint, API

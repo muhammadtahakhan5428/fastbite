@@ -1,30 +1,54 @@
 # speckitplus Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-12-17
+Auto-generated from all feature plans. Last updated: 2026-12-20
 
 ## Active Technologies
 
-- TypeScript 5.x (`strict`), Node.js 20+ (verified on v25.9.0 locally), npm 11.x
-- Next.js 16 (App Router, React 19), Tailwind CSS 4 (`@theme` tokens)
-- Browser `localStorage` (versioned cart + order keys); static JSON catalog in `src/data`
-- No backend, auth, admin, payment gateway, or test framework in Phase 1 (001-fast-food-ordering)
+- TypeScript 5.x (`strict`), Node.js 20+, npm
+- Next.js (App Router, React 19), Tailwind CSS 4 (`@theme` tokens)
+- FastAPI + Pydantic v2 + SQLAlchemy 2 + Alembic + Uvicorn (Python 3.11+)
+- Neon Postgres: catalog, store config, delivery areas, promo codes, orders
+- MySQL: contact messages only (`contact_messages`)
+- ImageKit: upload auth/signing and optional catalog image upload script
+- Browser `localStorage` for the active cart only; no order data in browser storage
+- Local `src/data/*.json` catalog is a **development-only fallback** when FastAPI is unreachable
 
 ## Project Structure
 
 ```text
+backend/
+├── app/
+│   ├── main.py                  # FastAPI app, CORS, DB error handlers
+│   ├── core/config.py           # env-backed settings
+│   ├── db/{base.py,postgres.py} # Postgres/MySQL bases + session factories
+│   ├── models/{catalog.py,contact.py}
+│   ├── schemas/{common,catalog,order,contact,imagekit}.py
+│   ├── services/{promo,orders,imagekit}.py
+│   └── api/routes/{health,catalog,orders,contact,imagekit}.py
+├── alembic/                     # Postgres schema migrations
+├── scripts/                     # seed_postgres.py, init_contact_mysql.py, upload_images_to_imagekit.py
+├── alembic.ini
+├── requirements.txt
+└── README.md
+
 src/
-├── app/          # App Router pages (thin compositions only)
-├── components/   # layout/ menu/ cart/ checkout/ order/ contact/ ui/
-├── context/      # CartProvider + cartReducer
-├── hooks/        # useCart, useLocalStorageState
-├── lib/          # pure business logic (pricing, promo, validation, order-*, storage, format)
-├── data/         # static JSON catalog + typed loader (index.ts)
-└── types/        # strict shared TypeScript interfaces
-public/images/food/   # WebP food assets + placeholder.svg
-specs/001-fast-food-ordering/  # spec, plan, research, data-model, contracts, quickstart
+├── app/                         # /, /contact, /order/[orderNumber]
+├── components/                  # layout, menu, cart, checkout, order, contact UI
+├── context/                     # CartContext + CatalogContext
+├── hooks/                       # useFormatPrice
+├── lib/                         # api.ts fetch client, format.ts
+├── services/                    # catalog.ts, orders.ts, contact.ts (FastAPI calls)
+├── data/                        # fallbackCatalog built from JSON (dev fallback only)
+└── types/                       # shared strict TypeScript contracts
+
+public/images/food/              # Local SVG food assets + ImageKit upload source
+specs/001-fast-food-ordering/    # Original product spec (static MVP phases)
+specs/002-fullstack-migration/   # Approved migration plan/tasks and verification record
 ```
 
 ## Commands
+
+Frontend (repository root):
 
 ```bash
 npm install
@@ -35,22 +59,56 @@ npm run build
 npm run start
 ```
 
-No `npm test` script exists in Phase 1 (no test runner dependency). Verification is manual per
-`specs/001-fast-food-ordering/quickstart.md` plus typecheck/lint/build.
+Backend (repository root, after creating/activating `.venv` and installing `backend/requirements.txt`):
+
+```bash
+# Postgres migrations + idempotent catalog seed
+.venv\Scripts\alembic.exe -c backend\alembic.ini upgrade head
+.venv\Scripts\python.exe backend\scripts\seed_postgres.py
+
+# MySQL contact table
+.venv\Scripts\python.exe backend\scripts\init_contact_mysql.py
+
+# Optional ImageKit catalog image upload
+.venv\Scripts\python.exe backend\scripts\upload_images_to_imagekit.py
+
+# API server (http://localhost:8000, docs at /docs, health at /api/health)
+.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend --port 8000
+
+# Syntax check
+.venv\Scripts\python.exe -m compileall -q backend
+```
+
+No `npm test` script exists yet. Verify manually against the running API plus typecheck/build/lint.
+See `README.md` for macOS/Linux command equivalents.
 
 ## Code Style
 
 - Strict TypeScript; no `any` in exported or application signatures.
-- Money is integer minor units; format only via `src/lib/format.ts`.
-- Business logic stays out of pages/components (`src/lib`); JSON imports only inside
-  `src/data/index.ts`.
-- Mobile-first Tailwind with design tokens from `src/app/globals.css`; no raw hex values in components.
-- Accessibility: native `<dialog>` for modal/drawer, 44×44px targets, WCAG 2.1 AA contrast.
+- Money is stored and calculated as integer minor units. Backend pricing is authoritative; frontend
+  formatting goes through `useFormatPrice` / `src/lib/format.ts`.
+- Frontend API access belongs in `src/services/*` via `src/lib/api.ts`; components must not call
+  `fetch` directly.
+- Backend business logic belongs in `backend/app/services/*`; routes handle HTTP concerns, models
+  stay in `backend/app/models`, and Pydantic validation stays in `backend/app/schemas`.
+- The browser never connects to Postgres or MySQL directly. Contact data goes to MySQL only;
+  catalog/order data goes to Neon Postgres only.
+- Local JSON imports stay in `src/data/index.ts` and are used only as a development fallback when
+  FastAPI is unavailable (production shows a retryable error state).
+- Mobile-first Tailwind with design tokens from `src/app/globals.css`; no raw hex values in
+  components.
+- Accessibility: 44×44px targets, WCAG 2.1 AA contrast, labels/aria-invalid/error associations,
+  keyboard-accessible dialogs and focus states.
+- Never commit `.env` files, database URLs, API keys, or other secrets.
 
 ## Recent Changes
 
-- 001-fast-food-ordering: Planned Next.js 16 + TypeScript + Tailwind 4 Phase 1 storefront with
-  static JSON data, Context/localStorage cart, localStorage order store, and 7 public routes.
+- 002-fullstack-migration (2026-12-20): Migrated FastBite from static Next.js/localStorage-only
+  prototype to Next.js + FastAPI, Neon Postgres catalog/orders, MySQL contact storage, and
+  ImageKit auth/upload, with typed frontend API services, order status page, contact page, and
+  idempotent seed/upload scripts.
+- 001-fast-food-ordering: Original storefront MVP (historical static-prototype plan; runtime
+  superseded by 002-fullstack-migration).
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->
