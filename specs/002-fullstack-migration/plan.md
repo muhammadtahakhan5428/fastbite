@@ -96,7 +96,7 @@ src/
 - [x] **M006** Add ImageKit authentication/upload service and optional catalog image upload script.
   **Verify**: `/api/imagekit/auth` returns a signature when configured and a clear 503 when keys are
   missing; the upload script is idempotent.
-- [ ] **M007** Add typed frontend API client and catalog provider; keep local data only as a
+- [x] **M007** Add typed frontend API client and catalog provider; keep local data only as a
   development fallback when the API is unavailable.
   **Verify**: `npx tsc --noEmit` exits 0; the app shows a loading state and a retryable error state.
 - [ ] **M008** Migrate home/menu/customization UI from static imports to the catalog API.

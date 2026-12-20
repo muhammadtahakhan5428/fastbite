@@ -7,6 +7,12 @@ export type {
 } from "./menu";
 
 export type {
+  CatalogData,
+  PromoValidationRequest,
+  PromoValidationResponse,
+} from "./api";
+
+export type {
   CartAction,
   CartLine,
   CartState,
