@@ -1,0 +1,1 @@
+"""FastBite FastAPI application."""

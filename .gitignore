@@ -44,6 +44,17 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# python / fastapi
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backend/.env
+backend/.env.local
+
 # editors
 .vscode/
 .idea/

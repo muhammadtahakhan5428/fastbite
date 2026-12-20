@@ -73,7 +73,7 @@ src/
 
 ## Migration Tasks
 
-- [ ] **M001** Scaffold FastAPI backend: `backend/app/main.py`, settings, Postgres/MySQL session
+- [x] **M001** Scaffold FastAPI backend: `backend/app/main.py`, settings, Postgres/MySQL session
   factories, health route, `backend/requirements.txt`, `.env.example`, and ignore rules for
   `.venv`, `__pycache__`, and local env files.
   **Verify**: `python -m compileall backend` exits 0; `/api/health` returns app status without
