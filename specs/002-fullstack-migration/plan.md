@@ -78,7 +78,7 @@ src/
   `.venv`, `__pycache__`, and local env files.
   **Verify**: `python -m compileall backend` exits 0; `/api/health` returns app status without
   requiring database credentials.
-- [ ] **M002** Add SQLAlchemy models, Alembic migration, and a seed script that loads the existing
+- [x] **M002** Add SQLAlchemy models, Alembic migration, and a seed script that loads the existing
   `src/data/*.json` catalog into Neon Postgres.
   **Verify**: models import cleanly; migration creates every catalog/order table; seed script is
   idempotent and reports record counts.
