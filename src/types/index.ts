@@ -8,6 +8,8 @@ export type {
 
 export type {
   CatalogData,
+  OrderCreatePayload,
+  OrderLineCreate,
   PromoValidationRequest,
   PromoValidationResponse,
 } from "./api";

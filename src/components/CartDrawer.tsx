@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import CheckoutForm from "@/components/CheckoutForm";
 import { useCart } from "@/context/CartContext";
-import { useCatalogData } from "@/context/CatalogContext";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
+import type { Order } from "@/types";
 
-type CheckoutStep = "cart" | "checkout" | "confirmed";
+type CheckoutStep = "cart" | "checkout";
 
 export default function CartDrawer() {
+  const router = useRouter();
   const {
     isCartOpen,
     closeCart,
@@ -20,18 +22,23 @@ export default function CartDrawer() {
     removeItem,
     clearCart,
   } = useCart();
-  const { store } = useCatalogData();
   const formatPrice = useFormatPrice();
   const [step, setStep] = useState<CheckoutStep>("cart");
-  const [confirmed, setConfirmed] = useState<{
-    number: string;
-    total: number;
-  } | null>(null);
+
+  const orderLines = useMemo(
+    () =>
+      items.map((line) => ({
+        menuItemId: line.itemId,
+        optionIds: line.selectedOptions.map((option) => option.optionId),
+        quantity: line.quantity,
+        specialInstructions: "",
+      })),
+    [items],
+  );
 
   useEffect(() => {
     if (!isCartOpen) {
       setStep("cart");
-      setConfirmed(null);
     }
   }, [isCartOpen]);
 
@@ -46,10 +53,10 @@ export default function CartDrawer() {
 
   if (!isCartOpen) return null;
 
-  function handlePlaced(orderNumber: string, total: number) {
-    setConfirmed({ number: orderNumber, total });
-    setStep("confirmed");
+  function handlePlaced(order: Order) {
     clearCart();
+    closeCart();
+    router.push(`/order/${encodeURIComponent(order.orderNumber)}`);
   }
 
   return (
@@ -73,11 +80,7 @@ export default function CartDrawer() {
               id="cart-title"
               className="text-lg font-extrabold tracking-tight text-text"
             >
-              {step === "cart"
-                ? "Your cart"
-                : step === "checkout"
-                  ? "Checkout"
-                  : "Order confirmed"}
+              {step === "cart" ? "Your cart" : "Checkout"}
             </h2>
             {step === "cart" ? (
               <p className="text-xs text-muted">
@@ -217,38 +220,11 @@ export default function CartDrawer() {
 
         {step === "checkout" ? (
           <CheckoutForm
+            lines={orderLines}
             subtotal={subtotal}
             onBack={() => setStep("cart")}
             onPlaced={handlePlaced}
           />
-        ) : null}
-
-        {step === "confirmed" && confirmed ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-success-soft text-2xl font-black text-success">
-              &#10003;
-            </div>
-            <p className="text-xl font-black text-text">Order confirmed!</p>
-            <p className="text-sm text-muted">
-              Your order{" "}
-              <span className="font-bold text-text">{confirmed.number}</span> has
-              been received. Estimated time: {store.estimatedTimeMin}&ndash;
-              {store.estimatedTimeMax} minutes.
-            </p>
-            <p className="text-base font-black text-text">
-              Total: {formatPrice(confirmed.total)}
-            </p>
-            <p className="text-sm text-muted">
-              Pay with cash when your order arrives or at pickup.
-            </p>
-            <button
-              type="button"
-              onClick={closeCart}
-              className="mt-2 inline-flex min-h-11 items-center justify-center rounded-pill bg-accent px-6 text-sm font-bold text-accent-foreground transition hover:bg-accent-strong"
-            >
-              Back to menu
-            </button>
-          </div>
         ) : null}
       </aside>
     </div>
