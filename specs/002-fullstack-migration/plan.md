@@ -93,7 +93,7 @@ src/
 - [x] **M005** Add MySQL contact model and `POST /api/contact`.
   **Verify**: a valid contact submission is stored in MySQL; invalid email/message is rejected;
   MySQL being unavailable returns a clear 503 without crashing the API.
-- [ ] **M006** Add ImageKit authentication/upload service and optional catalog image upload script.
+- [x] **M006** Add ImageKit authentication/upload service and optional catalog image upload script.
   **Verify**: `/api/imagekit/auth` returns a signature when configured and a clear 503 when keys are
   missing; the upload script is idempotent.
 - [ ] **M007** Add typed frontend API client and catalog provider; keep local data only as a
