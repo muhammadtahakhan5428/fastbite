@@ -86,7 +86,7 @@ src/
   delivery areas, reviews, and promo validation.
   **Verify**: `GET /api/catalog` returns the seeded catalog; `POST /api/promos/validate` accepts a
   valid code and rejects unknown/expired/ineligible codes.
-- [ ] **M004** Add order API: server-side pricing, availability checks, order number generation,
+- [x] **M004** Add order API: server-side pricing, availability checks, order number generation,
   delivery fee, promo discount, order creation, and order lookup.
   **Verify**: `POST /api/orders` creates one order and returns totals; `GET /api/orders/{number}`
   returns it; invalid items/options and closed-store requests are rejected.
