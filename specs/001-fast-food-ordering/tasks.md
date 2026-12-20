@@ -4,6 +4,11 @@ description: "Task list for FastBite Phase 1 customer storefront"
 
 # Tasks: FastBite Online Ordering Website (Phase 1 Customer Storefront)
 
+> **Superseded for runtime work**: The owner approved a full-stack migration to FastAPI + Neon
+> Postgres + ImageKit + MySQL contact storage. Use
+> [`specs/002-fullstack-migration/plan.md`](../002-fullstack-migration/plan.md) and its task list
+> for new implementation work. This file remains the historical Phase 1 static-prototype plan.
+
 **Input**: Design documents from `/specs/001-fast-food-ordering/`
 **Prerequisites**: [plan.md](./plan.md) (required), [spec.md](./spec.md) (required), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
 
