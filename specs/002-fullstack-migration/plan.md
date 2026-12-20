@@ -90,7 +90,7 @@ src/
   delivery fee, promo discount, order creation, and order lookup.
   **Verify**: `POST /api/orders` creates one order and returns totals; `GET /api/orders/{number}`
   returns it; invalid items/options and closed-store requests are rejected.
-- [ ] **M005** Add MySQL contact model and `POST /api/contact`.
+- [x] **M005** Add MySQL contact model and `POST /api/contact`.
   **Verify**: a valid contact submission is stored in MySQL; invalid email/message is rejected;
   MySQL being unavailable returns a clear 503 without crashing the API.
 - [ ] **M006** Add ImageKit authentication/upload service and optional catalog image upload script.

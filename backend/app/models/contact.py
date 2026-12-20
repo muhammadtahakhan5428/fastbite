@@ -10,6 +10,7 @@ from app.db.base import MysqlBase
 
 class ContactMessage(MysqlBase):
     __tablename__ = "contact_messages"
+    __table_args__ = {"mysql_charset": "utf8mb4", "mysql_collate": "utf8mb4_unicode_ci"}
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
