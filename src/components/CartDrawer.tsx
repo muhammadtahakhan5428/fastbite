@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import CheckoutForm from "@/components/CheckoutForm";
@@ -36,26 +36,25 @@ export default function CartDrawer() {
     [items],
   );
 
-  useEffect(() => {
-    if (!isCartOpen) {
-      setStep("cart");
-    }
-  }, [isCartOpen]);
+  const handleClose = useCallback(() => {
+    setStep("cart");
+    closeCart();
+  }, [closeCart]);
 
   useEffect(() => {
     if (!isCartOpen) return;
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") closeCart();
+      if (event.key === "Escape") handleClose();
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isCartOpen, closeCart]);
+  }, [isCartOpen, handleClose]);
 
   if (!isCartOpen) return null;
 
   function handlePlaced(order: Order) {
     clearCart();
-    closeCart();
+    handleClose();
     router.push(`/order/${encodeURIComponent(order.orderNumber)}`);
   }
 
@@ -69,7 +68,7 @@ export default function CartDrawer() {
       <button
         type="button"
         aria-label="Close cart"
-        onClick={closeCart}
+        onClick={handleClose}
         className="absolute inset-0 cursor-default bg-text/50 backdrop-blur-[2px]"
       />
 
@@ -90,7 +89,7 @@ export default function CartDrawer() {
           </div>
           <button
             type="button"
-            onClick={closeCart}
+            onClick={handleClose}
             aria-label="Close cart"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-xl font-bold text-muted transition hover:bg-surface-muted hover:text-text"
           >
@@ -111,7 +110,7 @@ export default function CartDrawer() {
             </p>
             <a
               href="#menu"
-              onClick={closeCart}
+              onClick={handleClose}
               className="mt-2 inline-flex min-h-11 items-center justify-center rounded-pill bg-accent px-5 text-sm font-bold text-accent-foreground transition hover:bg-accent-strong"
             >
               Browse menu

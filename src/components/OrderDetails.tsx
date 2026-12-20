@@ -25,16 +25,15 @@ export default function OrderDetails({ orderNumber }: { orderNumber: string }) {
   const [notFound, setNotFound] = useState(false);
   const requestSeq = useRef(0);
 
-  const load = useCallback(async () => {
+  const loadOrder = useCallback(async () => {
     const seq = requestSeq.current + 1;
     requestSeq.current = seq;
-    setStatus("loading");
-    setError(null);
-    setNotFound(false);
     try {
       const nextOrder = await fetchOrder(orderNumber);
       if (seq !== requestSeq.current) return;
       setOrder(nextOrder);
+      setError(null);
+      setNotFound(false);
       setStatus("ready");
     } catch (err) {
       if (seq !== requestSeq.current) return;
@@ -53,11 +52,20 @@ export default function OrderDetails({ orderNumber }: { orderNumber: string }) {
   }, [orderNumber]);
 
   useEffect(() => {
-    void load();
+    queueMicrotask(() => {
+      void loadOrder();
+    });
     return () => {
       requestSeq.current += 1;
     };
-  }, [load]);
+  }, [loadOrder]);
+
+  function handleRetry() {
+    setStatus("loading");
+    setError(null);
+    setNotFound(false);
+    void loadOrder();
+  }
 
   if (status === "loading") {
     return (
@@ -89,7 +97,7 @@ export default function OrderDetails({ orderNumber }: { orderNumber: string }) {
           {!notFound ? (
             <button
               type="button"
-              onClick={() => void load()}
+              onClick={handleRetry}
               className="inline-flex min-h-11 items-center justify-center rounded-pill bg-accent px-6 text-sm font-bold text-accent-foreground transition hover:bg-accent-strong"
             >
               Try again

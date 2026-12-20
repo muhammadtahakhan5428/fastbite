@@ -114,6 +114,36 @@ src/
 - [x] **M011** Update `README.md`, `AGENTS.md`, constitution/plan references, and env examples for
   the new stack and local run commands.
   **Verify**: a new developer can start frontend, backend, migrations, and seed from the README.
-- [ ] **M012** Run final verification: Python compile/import checks, frontend typecheck/lint, API
+- [x] **M012** Run final verification: Python compile/import checks, frontend typecheck/lint, API
   smoke tests, and one end-to-end order flow.
   **Verify**: all gates pass or every environment-limited check is explicitly recorded as pending.
+
+## Verification Record (2026-12-20)
+
+Local gates passed:
+
+- Backend: `python -m compileall -q backend` exits 0; app/models/services import cleanly.
+- API smoke suite (FastAPI + Uvicorn against SQLite-backed Postgres/MySQL stand-ins):
+  `/api/health`, `/api/catalog`, promo validation (valid, expired, unknown), order creation with
+  server pricing, order lookup (case-insensitive and 404), invalid item/required option/promo
+  rejections, closed store 409, contact submission + 422 validation, and ImageKit auth signature
+  all passed.
+- Frontend: `tsc --noEmit` exits 0; `eslint .` exits 0; `next build` exits 0 with `/` and
+  `/contact` prerendered plus dynamic `/order/[orderNumber]`.
+- Headless Chrome end-to-end flow (Next production server + local FastAPI, SQLite test DBs):
+  catalog loaded from API, Classic Cola added to cart and incremented to quantity 6, checkout with
+  delivery address and `SAVE10` showed preview total Rs 1,152 (subtotal 1,080 + delivery 180 -
+  discount 108), order created and redirected to `/order/FB-...`, order totals and customer
+  details rendered from the FastAPI lookup, cart cleared after success, order page reloaded by URL,
+  and contact form submitted with success state. 10/10 browser checks passed.
+
+Environment-limited checks pending real credentials in an untracked `.env`:
+
+- Live Neon Postgres migration (`alembic upgrade head`) and `seed_postgres.py`.
+- Live MySQL `init_contact_mysql.py` and contact message insert.
+- Live ImageKit `/api/imagekit/auth` call with real keys and `upload_images_to_imagekit.py`
+  uploading local SVGs.
+- Final visual/accessibility review in a real browser against live services.
+
+Local dependency note: the existing `node_modules` resolves Next.js 15.5.29 while `package.json`
+declares 16.5.3; run `npm install` on a clean machine to verify against the pinned versions.

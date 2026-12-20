@@ -42,17 +42,16 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const [isFallback, setIsFallback] = useState(false);
   const requestSeq = useRef(0);
 
-  const load = useCallback(async () => {
+  const loadCatalog = useCallback(async () => {
     const seq = requestSeq.current + 1;
     requestSeq.current = seq;
-    setStatus("loading");
-    setError(null);
 
     try {
       const nextCatalog = await fetchCatalog();
       if (seq !== requestSeq.current) return;
       setCatalog(nextCatalog);
       setIsFallback(false);
+      setError(null);
       setStatus("ready");
     } catch (err) {
       if (seq !== requestSeq.current) return;
@@ -74,12 +73,20 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const refresh = useCallback(async () => {
+    setStatus("loading");
+    setError(null);
+    await loadCatalog();
+  }, [loadCatalog]);
+
   useEffect(() => {
-    void load();
+    queueMicrotask(() => {
+      void loadCatalog();
+    });
     return () => {
       requestSeq.current += 1;
     };
-  }, [load]);
+  }, [loadCatalog]);
 
   const optionGroupsByItem = useMemo(() => {
     const map = new Map<string, ItemOptionGroup[]>();
@@ -125,7 +132,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       status,
       error,
       isFallback,
-      refresh: load,
+      refresh,
       getOptionGroupsForItem,
       getOptionsForGroup,
       featuredDeal,
@@ -135,7 +142,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       status,
       error,
       isFallback,
-      load,
+      refresh,
       getOptionGroupsForItem,
       getOptionsForGroup,
       featuredDeal,
