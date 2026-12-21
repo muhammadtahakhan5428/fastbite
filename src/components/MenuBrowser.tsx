@@ -56,7 +56,7 @@ export default function MenuBrowser() {
 
       <div className="sticky top-16 z-30 -mx-4 mb-6 border-y border-border bg-background/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-pill sm:border sm:px-3">
         <div
-          className="flex gap-2 overflow-x-auto pb-0.5"
+          className="flex flex-wrap gap-2"
           aria-label="Filter menu by category"
         >
           <button
