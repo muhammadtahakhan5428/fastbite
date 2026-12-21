@@ -66,6 +66,19 @@ frontend.
   restore, add-to-cart and cart drawer focus, checkout back navigation, 404 link, contact form
   validation/submission/reopen against a local SQLite contact DB, home + contact responsive at
   360/768/1440px with no horizontal scroll and all targets ≥44px, zero browser errors).
-
-Pending: `CONTACT_DATABASE_URL` (MySQL) was not provided, so live contact message storage remains
-unverified until a MySQL connection URL is supplied.
+- Dependency alignment and contact completion (2026-12-21): ran `npm install` against the pinned
+  Next.js 16.5.3 / React 19.3.1 versions, committed `package-lock.json`, fixed the previously
+  truncated `@next/swc-win32-x64-msvc` binary, and let Next update `tsconfig.json` `jsx` to
+  `react-jsx`. `typecheck`, `eslint .`, and `next build` pass on Next.js 16.5.3. Provisioned a
+  local portable MariaDB 11.4.2 (MySQL-compatible, `fastbite_contact` database, helper script
+  `backend/scripts/start_local_mysql.ps1`), configured `CONTACT_DATABASE_URL` in the untracked
+  `.env`, ran `init_contact_mysql.py`, and verified the live FastAPI server against Neon Postgres
+  + ImageKit + MariaDB: `/api/health` reports all integrations configured, `/api/catalog` returns
+  6 categories / 31 items, and `POST /api/contact` stored a real row in `contact_messages`
+  (verified by SQL and removed after the test). Re-ran browser checks on Next.js 16.5.3:
+  storefront polish **27/27 passed**, admin E2E **43/43 passed**, and responsive checks **57/57
+  passed** after wrapping the storefront category chips on small screens (no horizontal overflow
+  at 360/768/1440px). Live browser verification against the running servers passed **12/12
+  checks** (Neon catalog rendered, 25 ImageKit images loaded in view, category filter, 360px
+  layout with two-row wrapped chips, live contact form submission stored in MariaDB and cleaned
+  up, admin redirect guard, 404 page, zero browser errors).

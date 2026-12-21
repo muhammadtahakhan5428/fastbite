@@ -145,5 +145,8 @@ Environment-limited checks pending real credentials in an untracked `.env`:
   uploading local SVGs.
 - Final visual/accessibility review in a real browser against live services.
 
-Local dependency note: the existing `node_modules` resolves Next.js 15.5.29 while `package.json`
-declares 16.5.3; run `npm install` on a clean machine to verify against the pinned versions.
+Follow-up (2026-12-21): all environment-limited items were completed. Next.js dependencies were
+aligned to 16.5.3 with a committed `package-lock.json`; live Neon migrations/seed/admin seed and
+ImageKit uploads were verified; a local MariaDB contact database was provisioned and live
+`POST /api/contact` storage was verified with cleanup; browser/accessibility checks against live
+services passed. See `specs/003-admin-dashboard/plan.md` for the latest verification record.

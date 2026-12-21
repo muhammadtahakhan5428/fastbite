@@ -58,6 +58,11 @@ at MySQL, for example:
 CONTACT_DATABASE_URL=mysql+pymysql://USER:PASSWORD@HOST:3306/DB
 ```
 
+On Windows development, a portable MariaDB instance under `%LOCALAPPDATA%\fastbite` can provide
+the local MySQL-compatible server. Start it with
+`powershell -ExecutionPolicy Bypass -File backend\scripts\start_local_mysql.ps1`, then use a
+`CONTACT_DATABASE_URL` pointing at `127.0.0.1:3306/fastbite_contact`.
+
 ## ImageKit
 
 ```bash

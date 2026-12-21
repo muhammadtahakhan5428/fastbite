@@ -2,7 +2,7 @@
 
 FastBite is a full-stack fast-food ordering site:
 
-- **Frontend:** Next.js App Router, React, TypeScript, Tailwind CSS (`src/`)
+- **Frontend:** Next.js 16.5.3 App Router, React 19, TypeScript, Tailwind CSS (`src/`)
 - **Backend:** FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, Uvicorn (`backend/`)
 - **Primary database:** Neon Postgres for catalog, store config, delivery areas, promos, and orders
 - **Contact database:** MySQL for contact messages only (`contact_messages`)
@@ -133,6 +133,19 @@ macOS/Linux:
 .venv/bin/python backend/scripts/init_contact_mysql.py
 ```
 
+Local Windows development without a managed MySQL server can use a portable MariaDB instance
+under `%LOCALAPPDATA%\fastbite` (database `fastbite_contact`, `my.ini` on `127.0.0.1:3306`). Start
+it with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File backend\scripts\start_local_mysql.ps1
+```
+
+Then point `CONTACT_DATABASE_URL` at that local database, for example
+`mysql+pymysql://fastbite:PASSWORD@127.0.0.1:3306/fastbite_contact`. Production environments should
+use a managed MySQL URL instead. The helper script only starts the server; it does not store any
+credentials.
+
 ### Optional: upload catalog images to ImageKit
 
 After setting the ImageKit variables in `.env`:
@@ -259,7 +272,9 @@ There is no automated test runner configured yet. Verify flows manually against 
 `/docs`, or run the API against a local test database as described in
 `specs/002-fullstack-migration/plan.md`. The admin dashboard was verified end-to-end with a local
 FastAPI/SQLite backend and headless Chrome; see `specs/003-admin-dashboard/plan.md` for the
-verification record.
+verification record. Live Neon Postgres, ImageKit, and the local MariaDB contact database were
+also verified against the running FastAPI server, and the frontend was rechecked with Next.js
+16.5.3 (`package-lock.json` is committed for reproducible installs).
 
 ## Security notes
 
