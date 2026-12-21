@@ -119,7 +119,9 @@ See `README.md` for macOS/Linux command equivalents.
   frontend (`/admin/login`, `/admin` with Live Orders, Menu Items, Delivery Areas, Store Settings,
   modal focus trapping, 15s order polling with alerts/badges, and session expiry handling) and
   verified with typecheck/lint/build, 43/43 browser E2E checks, and 46/46 admin responsive checks
-  at 360/768/1440px (live contact MySQL still pending credentials).
+  at 360/768/1440px. Added storefront accessibility polish (404 menu link fix, 44px navbar/footer/
+  contact targets, focus trapping and focus restore for customize/cart dialogs; 27/27 storefront
+  checks passed). Live contact MySQL still pending credentials.
 - 002-fullstack-migration (2026-12-20): Migrated FastBite from static Next.js/localStorage-only
   prototype to Next.js + FastAPI, Neon Postgres catalog/orders, MySQL contact storage, and
   ImageKit auth/upload, with typed frontend API services, order status page, contact page, and

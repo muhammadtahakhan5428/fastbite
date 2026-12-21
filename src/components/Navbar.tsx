@@ -11,7 +11,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-text"
+          className="flex min-h-11 items-center gap-2 text-xl font-extrabold tracking-tight text-text"
           aria-label="FastBite home"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-black text-accent-foreground">
@@ -21,16 +21,25 @@ export default function Navbar() {
         </Link>
 
         <nav
-          className="hidden items-center gap-6 text-sm font-semibold text-muted sm:flex"
+          className="hidden items-center gap-1 text-sm font-semibold text-muted sm:flex"
           aria-label="Primary"
         >
-          <Link className="transition-colors hover:text-text" href="/#menu">
+          <Link
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-2 transition-colors hover:bg-surface-muted hover:text-text"
+            href="/#menu"
+          >
             Menu
           </Link>
-          <Link className="transition-colors hover:text-text" href="/#deal">
+          <Link
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-2 transition-colors hover:bg-surface-muted hover:text-text"
+            href="/#deal"
+          >
             Today&apos;s deal
           </Link>
-          <Link className="transition-colors hover:text-text" href="/contact">
+          <Link
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-2 transition-colors hover:bg-surface-muted hover:text-text"
+            href="/contact"
+          >
             Contact
           </Link>
         </nav>

@@ -14,7 +14,7 @@ export default function NotFound() {
         to the menu to keep browsing FastBite.
       </p>
       <Link
-        href="/menu"
+        href="/#menu"
         className="inline-flex min-h-11 items-center justify-center rounded-pill bg-accent px-6 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-strong"
       >
         Browse the menu

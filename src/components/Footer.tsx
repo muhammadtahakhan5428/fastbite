@@ -18,18 +18,21 @@ export default function Footer() {
         </div>
         <div className="sm:text-right">
           <p>{store.branch.hours}</p>
-          <p className="mt-1">
+          <p className="mt-1 flex flex-wrap items-center gap-x-1 sm:justify-end">
             Call us:{" "}
             <a
               href={`tel:${store.branch.phone.replace(/\s+/g, "")}`}
-              className="font-semibold text-accent hover:underline"
+              className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline"
             >
               {store.branch.phone}
             </a>
           </p>
           <p className="mt-1">Cash on delivery or pickup.</p>
-          <p className="mt-1">
-            <Link href="/contact" className="font-semibold text-accent hover:underline">
+          <p className="mt-1 flex sm:justify-end">
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline"
+            >
               Contact us
             </Link>
           </p>

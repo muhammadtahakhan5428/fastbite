@@ -157,7 +157,7 @@ export default function ContactForm() {
           <span className="font-semibold text-text">Phone: </span>
           <a
             href={`tel:${branch.phone.replace(/\s+/g, "")}`}
-            className="font-semibold text-accent hover:underline"
+            className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline"
           >
             {branch.phone}
           </a>
@@ -168,7 +168,7 @@ export default function ContactForm() {
             href={`https://wa.me/${branch.whatsapp}`}
             target="_blank"
             rel="noreferrer"
-            className="font-semibold text-accent hover:underline"
+            className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline"
           >
             {branch.whatsapp}
           </a>

@@ -150,6 +150,7 @@ export default function OptionGroupsModal({
       <button
         type="button"
         aria-label="Close option groups"
+        tabIndex={-1}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-text/50 backdrop-blur-[2px]"
       />

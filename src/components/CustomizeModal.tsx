@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { useCatalog } from "@/context/CatalogContext";
+import { useModalFocus } from "@/hooks/useModalFocus";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import type {
   ItemOption,
@@ -22,6 +23,9 @@ export default function CustomizeModal({ item, onClose }: CustomizeModalProps) {
   const { getOptionGroupsForItem, getOptionsForGroup } = useCatalog();
   const formatPrice = useFormatPrice();
   const [quantity, setQuantity] = useState(1);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useModalFocus(true, panelRef, closeRef, onClose);
 
   const groups = useMemo(
     () => getOptionGroupsForItem(item.id),
@@ -45,14 +49,6 @@ export default function CustomizeModal({ item, onClose }: CustomizeModalProps) {
     }
     return defaults;
   });
-
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
 
   const selectedOptions = useMemo<SelectedOption[]>(() => {
     const result: SelectedOption[] = [];
@@ -116,11 +112,16 @@ export default function CustomizeModal({ item, onClose }: CustomizeModalProps) {
       <button
         type="button"
         aria-label="Close customization"
+        tabIndex={-1}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-text/50 backdrop-blur-[2px]"
       />
 
-      <div className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-dialog bg-surface shadow-dialog sm:rounded-dialog">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-dialog bg-surface shadow-dialog outline-none sm:rounded-dialog"
+      >
         <div className="flex items-center gap-3 border-b border-border p-4 sm:p-5">
           <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-control bg-surface-muted">
             <Image
@@ -144,6 +145,7 @@ export default function CustomizeModal({ item, onClose }: CustomizeModalProps) {
             </p>
           </div>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close customization"

@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import CheckoutForm from "@/components/CheckoutForm";
 import { useCart } from "@/context/CartContext";
+import { useModalFocus } from "@/hooks/useModalFocus";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import type { Order } from "@/types";
 
@@ -41,14 +42,9 @@ export default function CartDrawer() {
     closeCart();
   }, [closeCart]);
 
-  useEffect(() => {
-    if (!isCartOpen) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") handleClose();
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isCartOpen, handleClose]);
+  const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useModalFocus(isCartOpen, panelRef, closeRef, handleClose);
 
   if (!isCartOpen) return null;
 
@@ -68,11 +64,16 @@ export default function CartDrawer() {
       <button
         type="button"
         aria-label="Close cart"
+        tabIndex={-1}
         onClick={handleClose}
         className="absolute inset-0 cursor-default bg-text/50 backdrop-blur-[2px]"
       />
 
-      <aside className="relative flex h-full w-full max-w-md flex-col bg-surface shadow-drawer">
+      <aside
+        ref={panelRef}
+        tabIndex={-1}
+        className="relative flex h-full w-full max-w-md flex-col bg-surface shadow-drawer outline-none"
+      >
         <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
           <div>
             <h2
@@ -88,6 +89,7 @@ export default function CartDrawer() {
             ) : null}
           </div>
           <button
+            ref={closeRef}
             type="button"
             onClick={handleClose}
             aria-label="Close cart"

@@ -417,6 +417,7 @@ function OrderDetailDialog({
       <button
         type="button"
         aria-label="Close order details"
+        tabIndex={-1}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-text/50 backdrop-blur-[2px]"
       />

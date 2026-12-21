@@ -58,10 +58,14 @@ frontend.
   ordering guard, sign-out, focus trap/Escape focus restoration, zero browser errors).
 - Admin responsive/accessibility verification at 360, 768, and 1440px: **46/46 admin checks
   passed** (no horizontal scroll on login, every dashboard tab, order details dialog, and option
-  groups dialog; all interactive targets ≥44px; no browser errors). Customer storefront routes
-  loaded without errors and kept their existing layout; pre-existing storefront polish items (some
-  inline text links under 44px, horizontal category chip strip internal overflow) were left
-  untouched to preserve the storefront.
+  groups dialog; all interactive targets ≥44px; no browser errors).
+- Storefront accessibility polish followed: fixed the 404 "Browse the menu" link to `/#menu`,
+  expanded navbar/footer/contact touch targets to 44px, added focus trap/restore and Escape handling
+  to the customization dialog and cart drawer via `useModalFocus`, and removed modal backdrops from
+  the tab order. Storefront browser checks **27/27 passed** (load, customize focus trap/Escape/
+  restore, add-to-cart and cart drawer focus, checkout back navigation, 404 link, contact form
+  validation/submission/reopen against a local SQLite contact DB, home + contact responsive at
+  360/768/1440px with no horizontal scroll and all targets ≥44px, zero browser errors).
 
 Pending: `CONTACT_DATABASE_URL` (MySQL) was not provided, so live contact message storage remains
 unverified until a MySQL connection URL is supplied.
