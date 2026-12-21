@@ -26,12 +26,12 @@ frontend.
   migrations, seed the catalog and admin account, upload catalog images to ImageKit, and run live
   API checks.
   **Verify**: live health/catalog/ImageKit/admin/order-status checks pass; no secrets committed.
-- [ ] **A003** Build the admin frontend: `/admin/login`, protected `/admin` dashboard with Live
+- [x] **A003** Build the admin frontend: `/admin/login`, protected `/admin` dashboard with Live
   Orders, Menu Items, Delivery Areas, and Store Settings tabs, including loading, empty, validation,
   and request-failure states.
   **Verify**: typecheck/lint/build pass; browser E2E covers sign-in, order status update, menu item
   create/toggle/delete, delivery area edit, store toggle, sign-out, and unauthenticated redirect.
-- [ ] **A004** Update frontend docs and run final full-stack verification.
+- [x] **A004** Update frontend docs and run final full-stack verification.
 
 ## Verification Record (2026-12-21)
 
@@ -47,6 +47,21 @@ frontend.
   ImageKit URLs and auth signature, admin login/me/anonymous rejection, order creation with server
   pricing, all status transitions and public reflection, menu item/option/area CRUD, store toggle,
   contact endpoint clear 503 without MySQL; temporary test records cleaned up).
+- Admin frontend verification (Next.js production build + local FastAPI/SQLite backend + headless
+  Chrome CDP): `npm run typecheck`, `eslint .`, and `npm run build` pass with routes `/`,
+  `/admin`, `/admin/login`, `/contact`, `/order/[orderNumber]`; browser E2E **43/43 checks passed**
+  (unauthenticated/expired redirect and session clearing, login validation and rejection, automatic
+  15s order polling with alert and tab badge, order details and status journeys including
+  RECEIVED→PREPARING→OUT_FOR_DELIVERY→DELIVERED, cancel confirmation and terminal states, customer
+  status page reflection, menu item create/edit/stock toggle/delete, option group/option
+  create/edit/delete, delivery area create/edit/deactivate/delete, store close/open with public
+  ordering guard, sign-out, focus trap/Escape focus restoration, zero browser errors).
+- Admin responsive/accessibility verification at 360, 768, and 1440px: **46/46 admin checks
+  passed** (no horizontal scroll on login, every dashboard tab, order details dialog, and option
+  groups dialog; all interactive targets ≥44px; no browser errors). Customer storefront routes
+  loaded without errors and kept their existing layout; pre-existing storefront polish items (some
+  inline text links under 44px, horizontal category chip strip internal overflow) were left
+  untouched to preserve the storefront.
 
 Pending: `CONTACT_DATABASE_URL` (MySQL) was not provided, so live contact message storage remains
 unverified until a MySQL connection URL is supplied.

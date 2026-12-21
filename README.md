@@ -219,6 +219,29 @@ All `/api/admin/*` routes except `/api/admin/login` require
 - `/` — hero, category-filtered menu, customization modal, cart drawer, checkout
 - `/order/[orderNumber]` — order confirmation and status page
 - `/contact` — contact form backed by MySQL
+- `/admin/login` — admin sign-in form
+- `/admin` — protected admin dashboard (redirects unauthenticated/expired sessions to sign-in)
+
+## Admin dashboard
+
+Open `http://localhost:3000/admin` while the FastAPI server is running. Sign in with the admin
+email and password configured by `seed_admin.py`. The admin area is server-rendered metadata plus a
+client dashboard with four tabs:
+
+- **Live Orders** — polls every 15 seconds, shows a visible alert and tab badge for newly arrived
+  orders, opens full order details, and offers only valid status transitions (cancel is available
+  only while an order is Received or Preparing; Delivered and Cancelled are terminal).
+- **Menu Items** — create, edit, remove items, toggle In Stock / Out of Stock, and manage option
+  groups/options (required flag, single/multiple selection, labels, non-negative price modifiers).
+- **Delivery Areas** — add, edit, activate/deactivate, or remove delivery areas with non-negative
+  fees.
+- **Store Settings** — open or close the store and review read-only branch details.
+
+The admin session is kept in browser `localStorage` under `fastbite.admin.session` (bearer token,
+expiry, and profile only; never the password). The dashboard validates the token with
+`/api/admin/me` before loading admin data, clears the session and redirects to `/admin/login` on
+expiry or 401 responses, and signs out to `/admin/login?signedout=1`. The customer storefront lives
+under `src/app/(site)/` with its own layout so it remains isolated from admin chrome and state.
 
 ## Verification
 
@@ -234,7 +257,9 @@ python -m compileall backend
 
 There is no automated test runner configured yet. Verify flows manually against the API using
 `/docs`, or run the API against a local test database as described in
-`specs/002-fullstack-migration/plan.md`.
+`specs/002-fullstack-migration/plan.md`. The admin dashboard was verified end-to-end with a local
+FastAPI/SQLite backend and headless Chrome; see `specs/003-admin-dashboard/plan.md` for the
+verification record.
 
 ## Security notes
 

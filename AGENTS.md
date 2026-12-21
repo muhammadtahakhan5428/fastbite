@@ -1,6 +1,6 @@
 # speckitplus Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-12-20
+Auto-generated from all feature plans. Last updated: 2026-12-21
 
 ## Active Technologies
 
@@ -11,7 +11,8 @@ Auto-generated from all feature plans. Last updated: 2026-12-20
 - Admin auth: PBKDF2-SHA256 password hashes + HMAC-SHA256 bearer tokens (`JWT_SECRET`)
 - MySQL: contact messages only (`contact_messages`)
 - ImageKit: upload auth/signing and optional catalog image upload script
-- Browser `localStorage` for the active cart only; no order data in browser storage
+- Browser `localStorage` for the active cart only; no order data in browser storage; admin session
+  (token/expiry/profile, never password) stored under `fastbite.admin.session`
 - Local `src/data/*.json` catalog is a **development-only fallback** when FastAPI is unreachable
 
 ## Project Structure
@@ -34,19 +35,23 @@ backend/
 └── README.md
 
 src/
-├── app/                         # /, /contact, /order/[orderNumber]
-├── components/                  # layout, menu, cart, checkout, order, contact UI
+├── app/                         # root layout; (site)/ storefront, admin/ sign-in + dashboard
+├── components/                  # layout, menu, cart, checkout, order, contact, admin UI
 ├── context/                     # CartContext + CatalogContext
-├── hooks/                       # useFormatPrice
-├── lib/                         # api.ts fetch client, format.ts
-├── services/                    # catalog.ts, orders.ts, contact.ts (FastAPI calls)
+├── hooks/                       # useFormatPrice, useModalFocus
+├── lib/                         # api.ts fetch client, format.ts, adminSession.ts
+├── services/                    # catalog.ts, orders.ts, contact.ts, admin.ts (FastAPI calls)
 ├── data/                        # fallbackCatalog built from JSON (dev fallback only)
 └── types/                       # shared strict TypeScript contracts
 
 public/images/food/              # Local SVG food assets + ImageKit upload source
 specs/001-fast-food-ordering/    # Original product spec (static MVP phases)
 specs/002-fullstack-migration/   # Approved migration plan/tasks and verification record
+specs/003-admin-dashboard/       # Admin backend/frontend plan and verification record
 ```
+
+The customer storefront pages live in `src/app/(site)/` with their own provider/chrome layout;
+`/admin` and `/admin/login` are isolated from customer cart/catalog contexts.
 
 ## Commands
 
@@ -110,8 +115,11 @@ See `README.md` for macOS/Linux command equivalents.
 
 - 003-admin-dashboard (2026-12-21): Added admin user model/migration, PBKDF2 password hashing,
   HMAC-signed bearer tokens, `seed_admin.py`, and admin CRUD APIs for orders, menu items,
-  option groups/options, delivery areas, and store open/closed status. Verified live against Neon
-  Postgres and ImageKit (contact MySQL still pending credentials).
+  option groups/options, delivery areas, and store open/closed status. Built the protected admin
+  frontend (`/admin/login`, `/admin` with Live Orders, Menu Items, Delivery Areas, Store Settings,
+  modal focus trapping, 15s order polling with alerts/badges, and session expiry handling) and
+  verified with typecheck/lint/build, 43/43 browser E2E checks, and 46/46 admin responsive checks
+  at 360/768/1440px (live contact MySQL still pending credentials).
 - 002-fullstack-migration (2026-12-20): Migrated FastBite from static Next.js/localStorage-only
   prototype to Next.js + FastAPI, Neon Postgres catalog/orders, MySQL contact storage, and
   ImageKit auth/upload, with typed frontend API services, order status page, contact page, and
