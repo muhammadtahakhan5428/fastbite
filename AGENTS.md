@@ -7,7 +7,8 @@ Auto-generated from all feature plans. Last updated: 2026-12-20
 - TypeScript 5.x (`strict`), Node.js 20+, npm
 - Next.js (App Router, React 19), Tailwind CSS 4 (`@theme` tokens)
 - FastAPI + Pydantic v2 + SQLAlchemy 2 + Alembic + Uvicorn (Python 3.11+)
-- Neon Postgres: catalog, store config, delivery areas, promo codes, orders
+- Neon Postgres: catalog, store config, delivery areas, promo codes, orders, admin users
+- Admin auth: PBKDF2-SHA256 password hashes + HMAC-SHA256 bearer tokens (`JWT_SECRET`)
 - MySQL: contact messages only (`contact_messages`)
 - ImageKit: upload auth/signing and optional catalog image upload script
 - Browser `localStorage` for the active cart only; no order data in browser storage
@@ -21,12 +22,13 @@ backend/
 │   ├── main.py                  # FastAPI app, CORS, DB error handlers
 │   ├── core/config.py           # env-backed settings
 │   ├── db/{base.py,postgres.py} # Postgres/MySQL bases + session factories
-│   ├── models/{catalog.py,contact.py}
-│   ├── schemas/{common,catalog,order,contact,imagekit}.py
-│   ├── services/{promo,orders,imagekit}.py
-│   └── api/routes/{health,catalog,orders,contact,imagekit}.py
-├── alembic/                     # Postgres schema migrations
-├── scripts/                     # seed_postgres.py, init_contact_mysql.py, upload_images_to_imagekit.py
+│   ├── models/{admin.py,catalog.py,contact.py}
+│   ├── schemas/{common,catalog,order,contact,imagekit,admin}.py
+│   ├── services/{promo,orders,auth,admin,catalog,imagekit}.py
+│   ├── api/deps.py               # Bearer-token admin dependency
+│   └── api/routes/{health,catalog,orders,contact,imagekit,admin}.py
+├── alembic/                     # Postgres schema migrations (catalog/orders + admin_users)
+├── scripts/                     # seed_postgres.py, seed_admin.py, init_contact_mysql.py, upload_images_to_imagekit.py
 ├── alembic.ini
 ├── requirements.txt
 └── README.md
@@ -66,6 +68,9 @@ Backend (repository root, after creating/activating `.venv` and installing `back
 .venv\Scripts\alembic.exe -c backend\alembic.ini upgrade head
 .venv\Scripts\python.exe backend\scripts\seed_postgres.py
 
+# Admin account from ADMIN_EMAIL / ADMIN_PASSWORD
+.venv\Scripts\python.exe backend\scripts\seed_admin.py
+
 # MySQL contact table
 .venv\Scripts\python.exe backend\scripts\init_contact_mysql.py
 
@@ -103,6 +108,10 @@ See `README.md` for macOS/Linux command equivalents.
 
 ## Recent Changes
 
+- 003-admin-dashboard (2026-12-21): Added admin user model/migration, PBKDF2 password hashing,
+  HMAC-signed bearer tokens, `seed_admin.py`, and admin CRUD APIs for orders, menu items,
+  option groups/options, delivery areas, and store open/closed status. Verified live against Neon
+  Postgres and ImageKit (contact MySQL still pending credentials).
 - 002-fullstack-migration (2026-12-20): Migrated FastBite from static Next.js/localStorage-only
   prototype to Next.js + FastAPI, Neon Postgres catalog/orders, MySQL contact storage, and
   ImageKit auth/upload, with typed frontend API services, order status page, contact page, and

@@ -52,11 +52,22 @@ IMAGEKIT_PUBLIC_KEY=
 IMAGEKIT_PRIVATE_KEY=
 IMAGEKIT_URL_ENDPOINT=
 IMAGEKIT_FOLDER=/fastbite/food
+
+# Admin authentication
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_EXPIRES_MINUTES=480
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=change-me-at-least-8-chars
+ADMIN_NAME=FastBite Admin
 ```
 
 `NEXT_PUBLIC_API_URL` is read by Next.js; restart the dev server after changing it. The FastAPI
 settings loader reads `.env` from the repository root (or the parent directory when run from
 `backend/`).
+
+The admin account is seeded from `ADMIN_EMAIL` and `ADMIN_PASSWORD`; passwords are stored as
+PBKDF2-SHA256 hashes. `JWT_SECRET` signs short-lived admin bearer tokens. Generate a unique secret
+for every environment and never reuse the example value.
 
 ## 2. Set up the backend
 
@@ -92,6 +103,23 @@ macOS/Linux:
 
 `seed_postgres.py` is idempotent and loads the JSON files in `src/data/` into Postgres. It prints
 the row count for each table.
+
+### Seed the admin account
+
+After setting `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `.env`:
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\seed_admin.py
+```
+
+macOS/Linux:
+
+```bash
+.venv/bin/python backend/scripts/seed_admin.py
+```
+
+`seed_admin.py` is idempotent: it creates the admin user or updates the existing user's password
+hash and profile from the environment.
 
 ### Create the MySQL contact table
 
@@ -161,6 +189,30 @@ shows a retryable error state instead.
 | `GET` | `/api/orders/{order_number}` | Look up an order by its order number |
 | `POST` | `/api/contact` | Store a contact message in MySQL |
 | `GET` | `/api/imagekit/auth` | Return ImageKit upload auth parameters |
+| `POST` | `/api/admin/login` | Sign in an admin and return a bearer token |
+| `GET` | `/api/admin/me` | Return the signed-in admin profile |
+| `GET` | `/api/admin/orders` | List orders (optional `status`, `limit`) |
+| `GET` | `/api/admin/orders/{order_number}` | View full order details |
+| `PATCH` | `/api/admin/orders/{order_number}/status` | Advance or cancel an order |
+| `GET` | `/api/admin/catalog` | Full admin catalog (categories, items, options, areas, store) |
+| `POST` | `/api/admin/menu-items` | Create a menu item |
+| `PATCH` | `/api/admin/menu-items/{item_id}` | Edit a menu item, price, or availability |
+| `DELETE` | `/api/admin/menu-items/{item_id}` | Remove a menu item from the menu |
+| `POST` | `/api/admin/menu-items/{item_id}/option-groups` | Add an option group |
+| `PATCH` | `/api/admin/option-groups/{group_id}` | Edit an option group |
+| `DELETE` | `/api/admin/option-groups/{group_id}` | Remove an option group |
+| `POST` | `/api/admin/option-groups/{group_id}/options` | Add an option |
+| `PATCH` | `/api/admin/options/{option_id}` | Edit an option |
+| `DELETE` | `/api/admin/options/{option_id}` | Remove an option |
+| `GET` | `/api/admin/delivery-areas` | List delivery areas |
+| `POST` | `/api/admin/delivery-areas` | Create a delivery area |
+| `PATCH` | `/api/admin/delivery-areas/{area_id}` | Edit or activate/deactivate an area |
+| `DELETE` | `/api/admin/delivery-areas/{area_id}` | Delete a delivery area |
+| `GET` | `/api/admin/store` | Read store settings |
+| `PATCH` | `/api/admin/store` | Toggle the store open/closed |
+
+All `/api/admin/*` routes except `/api/admin/login` require
+`Authorization: Bearer <access_token>`.
 
 ## Frontend routes
 

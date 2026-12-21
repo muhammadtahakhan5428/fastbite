@@ -25,6 +25,13 @@ class Settings(BaseSettings):
     imagekit_url_endpoint: str | None = None
     imagekit_folder: str = "/fastbite/food"
 
+    jwt_secret: SecretStr | None = None
+    jwt_expires_minutes: int = 480
+
+    admin_email: str | None = None
+    admin_password: SecretStr | None = None
+    admin_name: str = "FastBite Admin"
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
@@ -32,6 +39,20 @@ class Settings(BaseSettings):
     @property
     def imagekit_private_key_value(self) -> str | None:
         return self.imagekit_private_key.get_secret_value() if self.imagekit_private_key else None
+
+    @property
+    def jwt_secret_value(self) -> str | None:
+        if not self.jwt_secret:
+            return None
+        value = self.jwt_secret.get_secret_value().strip()
+        return value or None
+
+    @property
+    def admin_password_value(self) -> str | None:
+        if not self.admin_password:
+            return None
+        value = self.admin_password.get_secret_value()
+        return value or None
 
 
 @lru_cache

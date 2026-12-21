@@ -6,6 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.api.router import api_router
 from app.core.config import get_settings
 from app.db.postgres import DatabaseNotConfiguredError
+from app.services.admin import AdminError
 
 
 def create_app() -> FastAPI:
@@ -25,6 +26,13 @@ def create_app() -> FastAPI:
         _request: Request, exc: DatabaseNotConfiguredError
     ) -> JSONResponse:
         return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+    @app.exception_handler(AdminError)
+    async def admin_error_handler(_request: Request, exc: AdminError) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"detail": exc.detail},
+        )
 
     @app.exception_handler(SQLAlchemyError)
     async def database_error_handler(_request: Request, _exc: SQLAlchemyError) -> JSONResponse:

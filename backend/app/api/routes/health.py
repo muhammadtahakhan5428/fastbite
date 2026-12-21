@@ -18,4 +18,5 @@ def health() -> dict[str, object]:
             and settings.imagekit_private_key_value
             and settings.imagekit_url_endpoint
         ),
+        "adminAuthConfigured": bool(settings.jwt_secret_value),
     }

@@ -32,6 +32,19 @@ python backend/scripts/seed_postgres.py
 
 The seed script is idempotent and loads the existing `src/data/*.json` catalog files.
 
+### Admin user (Neon Postgres)
+
+Set `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optional `ADMIN_NAME` in the root `.env`,
+then run:
+
+```bash
+python backend/scripts/seed_admin.py
+```
+
+The script creates or updates the admin account and stores a PBKDF2-SHA256 password hash.
+`POST /api/admin/login` returns a bearer token signed with `JWT_SECRET`; all other
+`/api/admin/*` endpoints require that token.
+
 ### MySQL (contact messages only)
 
 ```bash
@@ -64,13 +77,12 @@ backend/
 │   ├── main.py                  # FastAPI app, CORS, exception handlers
 │   ├── core/config.py           # env-backed settings
 │   ├── db/                      # Postgres + MySQL engines/sessions and declarative bases
-│   ├── models/catalog.py        # catalog, store, delivery, promos, orders
-│   ├── models/contact.py        # MySQL contact_messages
-│   ├── schemas/                 # Pydantic request/response schemas
-│   ├── services/                # promo rules, order pricing/creation, ImageKit signing
-│   └── api/routes/              # health, catalog, orders, contact, imagekit
-├── alembic/                     # Postgres migrations
-└── scripts/                     # seed, MySQL contact init, ImageKit upload
+│   ├── models/{admin.py,catalog.py,contact.py}
+│   ├── schemas/{common,catalog,order,contact,imagekit,admin}.py
+│   ├── services/{promo,orders,imagekit,admin,auth,catalog}.py
+│   └── api/routes/{health,catalog,orders,contact,imagekit,admin}.py
+├── alembic/                     # Postgres migrations (catalog/orders, admin users)
+└── scripts/                     # seed, admin seed, MySQL contact init, ImageKit upload
 ```
 
 Never commit `.env` or real credentials.
